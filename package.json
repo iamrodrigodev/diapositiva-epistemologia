@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "pdf": "node scripts/pdf.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check"
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "playwright-core": "^1.66.0",
     "typescript": "^6.0.3"
   }
 }

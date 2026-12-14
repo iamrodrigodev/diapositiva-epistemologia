@@ -11,12 +11,13 @@ const tramos = [
   <ol class="grid gap-5 min-[740px]:grid-cols-3">
     {tramos.map(({ imagen, pregunta, temas }, i) => (
       <li class="revelar" style={`--demora:${200+i*220}ms;--tono:${expositores[i].color}`}>
-        <div class="relative isolate flex h-[clamp(7rem,19vh,12rem)] items-end overflow-hidden rounded-xl bg-[#03152f] p-4">
-          <img class="acercar absolute inset-y-0 right-0 -z-20 h-full w-3/5 object-cover" src={`/img/${imagen}.webp`} alt="" />
-          <div class="absolute inset-0 -z-10 bg-linear-to-r from-[#03152f] via-[#03152f]/80 to-transparent"></div>
-          <p class="font-display text-lead font-extrabold text-(--tono)">{expositores[i].nombre}
+        <div class="flex h-[clamp(7rem,19vh,12rem)] items-end overflow-hidden rounded-xl bg-[#03152f]">
+          <p class="min-w-max px-4 pb-4 font-display text-lead font-extrabold text-(--tono)">{expositores[i].nombre}
             <span class="block font-sans text-meta font-medium text-body">Diap. {i ? expositores[i-1].hasta+1 : 1}–{expositores[i].hasta}</span>
           </p>
+          <div class="h-full min-w-0 flex-1 overflow-hidden rounded-l-xl">
+            <img class="acercar size-full object-cover" src={`/img/${imagen}.webp`} alt="" />
+          </div>
         </div>
         <h3 class="mt-4 font-display text-[1.32rem] leading-tight font-extrabold text-balance">{pregunta}</h3>
         <ul class="mt-3 grid gap-2 border-l-2 border-(--tono) pl-4 text-[1.02rem] leading-snug text-body">
