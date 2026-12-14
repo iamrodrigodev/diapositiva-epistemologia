@@ -1,0 +1,12 @@
+---
+// Fila de lista de definiciones: icono opcional y etiqueta destacada, texto a la derecha. Va dentro de un <dl>.
+// Entra escalonada según su posición entre hermanas (sibling-index; sin soporte, entra sin retraso).
+const { etiqueta, ancho = "7rem", icono: Icono } = Astro.props;
+---
+
+<div class="grid animate-rise grid-cols-[var(--c)_1fr] gap-x-4 py-[clamp(0.15em,0.7vh,0.55em)] [animation-delay:calc(200ms+sibling-index()*90ms)] motion-reduce:animate-none" style={`--c:${ancho}`}>
+  <dt class="flex items-center gap-2 font-display text-slide font-extrabold text-amber">
+    {Icono && <Icono class="size-[1.1em] shrink-0" aria-hidden="true" />}{etiqueta}
+  </dt>
+  <dd class="text-slide leading-snug text-body"><slot /></dd>
+</div>

@@ -1,0 +1,30 @@
+---
+// Ilustración: diálogo con un asistente; los mensajes aparecen en orden y el asistente «escribe».
+const pop = "animate-pop transform-fill origin-center motion-reduce:animate-none";
+---
+
+<svg viewBox="0 0 420 320" class="h-full max-h-[min(15rem,34vh)] w-full" role="img" aria-label="Una persona conversa con un asistente en una pantalla">
+  <rect x="70" y="16" width="334" height="246" rx="18" fill="#ffffff10" stroke="#ffffff70" stroke-width="3" />
+  <circle cx="98" cy="42" r="5" fill="#ffffff50" /><circle cx="116" cy="42" r="5" fill="#ffffff50" /><circle cx="134" cy="42" r="5" fill="#ffffff50" />
+  <line x1="70" y1="62" x2="404" y2="62" stroke="#ffffff40" stroke-width="2" />
+
+  <g class={pop} style="animation-delay:300ms">
+    <rect x="232" y="80" width="150" height="44" rx="14" fill="#7fd4ff" />
+    <rect x="248" y="95" width="100" height="6" rx="3" fill="#142a63" /><rect x="248" y="107" width="70" height="6" rx="3" fill="#142a63" />
+  </g>
+  <g class={pop} style="animation-delay:800ms">
+    <rect x="92" y="136" width="196" height="58" rx="14" fill="none" stroke="#ffc94d" stroke-width="3" />
+    <rect x="108" y="152" width="150" height="6" rx="3" fill="#ffffffb0" /><rect x="108" y="164" width="164" height="6" rx="3" fill="#ffffffb0" /><rect x="108" y="176" width="96" height="6" rx="3" fill="#ffffffb0" />
+  </g>
+  <g class={pop} style="animation-delay:1400ms">
+    <rect x="262" y="206" width="120" height="36" rx="14" fill="#7fd4ff" />
+    <rect x="278" y="221" width="80" height="6" rx="3" fill="#142a63" />
+  </g>
+  <g class={pop} style="animation-delay:2000ms">
+    <rect x="92" y="212" width="74" height="30" rx="14" fill="none" stroke="#ffc94d" stroke-width="3" />
+    {[110, 129, 148].map((x, i) => <circle cx={x} cy="227" r="5" fill="#ffc94d" class="animate-twinkle motion-reduce:animate-none" style={`animation-delay:${i * 300}ms;animation-duration:1.2s`} />)}
+  </g>
+
+  <circle cx="40" cy="250" r="22" fill="none" stroke="#ffffffd0" stroke-width="3" />
+  <path d="M6 318c4-28 18-40 34-40s30 12 34 40" fill="none" stroke="#ffffffd0" stroke-width="3" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,44 @@
+---
+import { CalendarDays, GraduationCap, Users } from "@lucide/astro";
+import Background from "./Background.astro";
+
+const integrantes = ["Adriana Guerra Romero", "Alisson Isabella Tarqui Guerreros", "Rodrigo Emerson Infanzón Acosta"];
+import { chip, kicker, rise } from "../ui";
+const ico = "size-5 text-amber";
+---
+
+  <section data-slide data-bloque="Portada" hidden class="mx-auto grid h-full w-full max-w-360 content-center gap-y-[clamp(1rem,4vh,3rem)] px-[clamp(1rem,4vw,4rem)] py-[clamp(0.75rem,2.5vh,2rem)]">
+    <div class="relative flex h-[clamp(16rem,50vh,34rem)] items-center">
+      <Background />
+      <div class="relative max-w-[56%] max-[900px]:max-w-full">
+        <h1 class:list={[rise, "whitespace-nowrap font-display text-title leading-[0.98] font-extrabold tracking-[-0.045em] text-balance"]} style="--i:1">
+          La inteligencia <span class="ia-word relative inline-block whitespace-nowrap" data-text="artificial" aria-label="artificial"><span class="ia-text text-amber [text-shadow:0_0_22px_#ffc94d66]" aria-hidden="true">artificial</span></span>
+        </h1>
+        <p class:list={[rise, "mt-[clamp(0.6rem,2vh,1.25rem)] max-w-[30ch] font-display text-lead leading-[1.15] font-semibold tracking-[-0.02em] text-body text-balance"]} style="--i:2">
+          Origen científico, transformación del conocimiento y regulación de su uso en el Perú
+        </p>
+        <blockquote class:list={[rise, "mt-[clamp(1rem,3.5vh,2.25rem)] max-w-[44ch] border-l-4 border-amber pl-4"]} style="--i:3">
+          <p class={kicker}>La pregunta epistemológica</p>
+          <p class="mt-1 text-(length:--text-body) font-semibold text-fg">¿Qué razones tenemos para confiar en una respuesta producida por una máquina?</p>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class:list={[rise, "grid gap-x-10 gap-y-3 pt-2 min-[900px]:grid-cols-[1.3fr_1fr_0.9fr]"]} style="--i:4">
+      <section aria-labelledby="integrantes">
+        <h2 id="integrantes" class:list={[kicker, "flex items-center gap-2"]}><Users class={ico} />Integrantes</h2>
+        <ul class="mt-2 text-(length:--text-body) leading-snug font-semibold">
+          {integrantes.map((n) => <li>{n}</li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="docente">
+        <h2 id="docente" class:list={[kicker, "flex items-center gap-2"]}><GraduationCap class={ico} />Docente</h2>
+        <p class="mt-2 text-(length:--text-body) leading-snug font-semibold">Gonzalo Arturo Ávila Fernández</p>
+      </section>
+      <section aria-labelledby="fecha">
+        <h2 id="fecha" class:list={[kicker, "flex items-center gap-2"]}><CalendarDays class={ico} />Exposición</h2>
+        <p class="mt-2 text-(length:--text-body) leading-snug font-semibold"><time datetime="2026-12-14">14 de diciembre de 2026</time></p>
+        <p class="mt-1.5 flex items-center gap-3 text-meta text-muted"><span class="flex items-center gap-2"><svg viewBox="0 0 30 20" class="h-4 w-6 rounded-[3px] shadow-[0_0_0_1px_#ffffff55]" role="img" aria-label="Bandera del Perú"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#d91023"/><rect x="20" width="10" height="20" fill="#d91023"/></svg>Arequipa, Perú</span><span class={chip}>2026-II</span></p>
+      </section>
+    </div>
+  </section>

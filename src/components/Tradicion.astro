@@ -1,0 +1,23 @@
+---
+// Mini diagrama de las dos tradiciones: «reglas» (si A, entonces B) o «datos» (puntos y patrón estimado).
+const { tipo } = Astro.props as { tipo: "reglas" | "datos" };
+const m = "motion-reduce:animate-none";
+---
+
+{tipo === "reglas" ? (
+  <svg viewBox="0 0 160 56" class="h-10 w-32 shrink-0" aria-hidden="true">
+    <rect x="2" y="10" width="44" height="36" rx="8" fill="none" stroke="#ffc94d" stroke-width="3" />
+    <text x="24" y="35" text-anchor="middle" fill="#ffc94d" font-size="20" font-weight="800">A</text>
+    <path d="M54 28h46" stroke="#ffffffb0" stroke-width="3" stroke-dasharray="6 6" class:list={["animate-flow", m]} />
+    <path d="M96 20l10 8-10 8" fill="none" stroke="#ffffffb0" stroke-width="3" stroke-linecap="round" />
+    <rect x="114" y="10" width="44" height="36" rx="8" fill="#ffc94d" />
+    <text x="136" y="35" text-anchor="middle" fill="#142a63" font-size="20" font-weight="800">B</text>
+  </svg>
+) : (
+  <svg viewBox="0 0 160 56" class="h-10 w-32 shrink-0" aria-hidden="true">
+    {[[10, 46], [26, 40], [40, 42], [56, 32], [70, 34], [86, 24], [100, 26], [116, 16], [132, 18], [148, 8]].map(([x, y], i) => (
+      <circle cx={x} cy={y} r="4" fill="#7fd4ff" class:list={["animate-pop transform-fill origin-center", m]} style={`animation-delay:${300 + i * 60}ms`} />
+    ))}
+    <path d="M4 50L156 6" stroke="#ffc94d" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" class:list={["animate-[trazo_0.9s_ease-out_1s_backwards]", m]} />
+  </svg>
+)}

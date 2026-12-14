@@ -1,0 +1,12 @@
+---
+import { bar, chip, kicker } from "../ui";
+const { bloque } = Astro.props;
+---
+
+<header class:list={[bar, "justify-between gap-6 border-b border-line"]}>
+  <a href="#1" aria-label="Universidad La Salle">
+    <img src="/lasalle-blanco.png" alt="La Salle Universidad" class="block h-8 w-auto" width="467" height="131" />
+  </a>
+  <p class:list={[kicker, "hidden items-center gap-3 min-[700px]:flex"]}><span class="h-4 w-1 rounded-full bg-amber"></span><span id="bloque-texto">{bloque}</span></p>
+  <p class="flex items-center gap-3 font-semibold text-fg">Epistemología <span class={chip}>Grupo 5</span></p>
+</header>

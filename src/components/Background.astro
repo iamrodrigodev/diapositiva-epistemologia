@@ -1,0 +1,36 @@
+---
+// Red neuronal interactiva (la IA) que desemboca en una respuesta que hay que justificar (la epistemología).
+const capas = [4, 6, 6, 4];
+const xs = [60, 260, 460, 660];
+const pos = capas.map((n, c) =>
+  Array.from({ length: n }, (_, i) => ({ c, i, x: xs[c], y: 350 + (i - (n - 1) / 2) * (c === 0 || c === 3 ? 120 : 90) })),
+);
+const out = { x: 880, y: 350 };
+const aristas = pos.slice(0, -1).flatMap((capa, c) => capa.flatMap((a) => pos[c + 1].map((b) => [a, b])));
+const salidas = pos[3];
+const dotCls = (n: number) => ["animate-twinkle motion-reduce:animate-none", n % 3 === 0 ? "[animation-delay:-3s]" : n % 2 === 0 ? "[animation-delay:-1.5s]" : ""].join(" ");
+const font = "Hanken Grotesk Variable, sans-serif";
+---
+
+<div class="absolute inset-y-0 right-0 w-[44%] max-[900px]:hidden" data-red>
+  <svg viewBox="0 0 1000 720" class="size-full text-white" preserveAspectRatio="xMidYMid meet" fill="none" role="group" aria-label="Red neuronal interactiva">
+    {aristas.map(([a, b]) => <line class="edge stroke-white/30 stroke-[1.8] transition-[stroke,stroke-width] duration-200 [&.hot]:stroke-sky/90 [&.hot]:stroke-[2.6]" data-a={`${a.c}-${a.i}`} data-b={`${b.c}-${b.i}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} />)}
+    {salidas.map((a) => <line class="edge stroke-white/30 stroke-[1.8] transition-[stroke,stroke-width] duration-200 [&.hot]:stroke-sky/90 [&.hot]:stroke-[2.6]" data-a={`${a.c}-${a.i}`} data-b="out" x1={a.x} y1={a.y} x2={out.x} y2={out.y} />)}
+    <polyline id="ruta" class="animate-flow [stroke-dasharray:8_14] motion-reduce:animate-none" points="" stroke="#7fd4ff" stroke-width="4.5" stroke-linejoin="round" pointer-events="none" />
+    {pos.flat().map((p, k) => (
+      <g class="n group/n cursor-pointer outline-none" data-id={`${p.c}-${p.i}`} data-x={p.x} data-y={p.y} role="button" tabindex="0" aria-label={`Activar nodo de la capa ${p.c + 1}`}>
+        <circle cx={p.x} cy={p.y} r="30" fill="transparent" />
+        <circle class:list={["dot origin-center transition duration-200 transform-fill group-hover/n:scale-[1.6] group-hover/n:fill-sky group-focus-visible/n:scale-[1.6] group-focus-visible/n:fill-sky group-[.on]/n:scale-[1.3] group-[.on]/n:fill-sky", dotCls(k)]} cx={p.x} cy={p.y} r="14" fill="#f8faff" />
+      </g>
+    ))}
+    <g id="out" class="n cursor-pointer outline-none" data-id="out" role="button" tabindex="0" aria-label="Verificar la respuesta">
+      <circle cx={out.x} cy={out.y} r="120" stroke="#ffc94d" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 10" />
+      <circle id="out-halo" cx={out.x} cy={out.y} r="80" fill="#ffc94d" fill-opacity="0.12" />
+      <circle id="out-pulse" class="origin-center animate-radiate transform-fill motion-reduce:animate-none" cx={out.x} cy={out.y} r="30" stroke="#ffc94d" stroke-width="3" />
+      <circle id="out-dot" cx={out.x} cy={out.y} r="32" fill="#ffc94d" />
+      <text id="out-mark" x={out.x} y={out.y + 14} text-anchor="middle" font-size="40" font-weight="800" fill="#142a63" font-family="Bricolage Grotesque Variable, sans-serif">?</text>
+      <text id="out-label" x={out.x} y={out.y + 165} text-anchor="middle" font-size="30" font-weight="700" fill="#ffc94d" font-family={font}>¿justificada?</text>
+    </g>
+    <text x="880" y="60" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="3" fill="#dbe5ff" font-family={font}>RESPUESTA</text>
+  </svg>
+</div>

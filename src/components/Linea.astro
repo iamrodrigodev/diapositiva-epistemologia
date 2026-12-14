@@ -1,0 +1,21 @@
+---
+// Línea de tiempo horizontal: la línea se dibuja de izquierda a derecha y cada hito aparece en orden.
+// Cada hito lleva un círculo sobre la línea con su icono o, si tiene, una foto.
+const { hitos } = Astro.props as { hitos: { anio: string; texto: string; icono: any; foto?: string; alt?: string }[] };
+const motion = "motion-reduce:animate-none";
+---
+
+<ol class="relative mt-[calc(var(--m)/2)] grid gap-x-4 [--m:clamp(2.75rem,7.5vh,4.25rem)]" style={`grid-template-columns:repeat(${hitos.length},minmax(0,1fr))`}>
+  <span class:list={["absolute inset-x-0 top-0 h-0.5 origin-left animate-draw bg-white/35", motion]} aria-hidden="true"></span>
+  {hitos.map(({ anio, texto, icono: Icono, foto, alt }, i) => (
+    <li class="relative pt-[calc(var(--m)/2+0.75rem)]">
+      <span class:list={["absolute top-[calc(var(--m)/-2)] left-0 grid size-(--m) animate-pop place-items-center overflow-hidden rounded-full bg-field text-amber ring-2 ring-amber", motion]} style={`animation-delay:${300 + i * 120}ms`}>
+        {foto ? <img src={foto} alt={alt} width="320" height="320" class:list={["size-full object-cover", !foto.endsWith(".svg") && "grayscale"]} /> : <Icono class="size-[45%]" aria-hidden="true" />}
+      </span>
+      <div class:list={["animate-rise", motion]} style={`animation-delay:${380 + i * 120}ms`}>
+        <p class="font-display text-lead font-extrabold tracking-tight text-amber">{anio}</p>
+        <p class="mt-1 text-slide leading-snug text-body">{texto}</p>
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,27 @@
+---
+import "../style.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const { bloque } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" class="scheme-dark overflow-hidden text-[clamp(14px,min(1.45vw,2.55vh),26px)]">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="La inteligencia artificial: origen científico, transformación del conocimiento y regulación de su uso en el Perú. Grupo 5, Epistemología." />
+    <meta name="theme-color" content="#142a63" />
+    <link rel="icon" href="/icon.svg" />
+    <title>La inteligencia artificial | Epistemología, Grupo 5</title>
+  </head>
+  <body class="grid h-dvh overflow-hidden grid-rows-[auto_1fr_auto] bg-bar font-sans text-fg antialiased selection:bg-amber selection:text-bar">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-amber focus:px-3 focus:py-2 focus:text-bar">Saltar al contenido</a>
+    <Header bloque={bloque} />
+    <main id="contenido" class="relative min-h-0 overflow-hidden bg-field bg-[radial-gradient(ellipse_60%_55%_at_80%_10%,#4a8dff66,transparent_70%),radial-gradient(ellipse_50%_50%_at_5%_100%,#1fc0d040,transparent_70%),linear-gradient(#ffffff0d_1px,transparent_1px),linear-gradient(90deg,#ffffff0d_1px,transparent_1px)] bg-size-[auto,auto,40px_40px,40px_40px]">
+      <slot />
+    </main>
+    <Footer />
+    <script src="../scripts/relojes.ts"></script>
+  </body>
+</html>
