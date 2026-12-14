@@ -4,7 +4,7 @@ export const bloques = [
   { nombre: "Índice", n: 1 },
   { nombre: "Introducción", n: 1 },
   { nombre: "Origen científico", n: 3 },
-  { nombre: "Problema y necesidad", n: 1 },
+  { nombre: "Aplicaciones de la IA", n: 1 },
   { nombre: "La IA como tecnología", n: 2 },
   { nombre: "Transformación del conocimiento", n: 4 },
   { nombre: "Regulación en el Perú", n: 2 },

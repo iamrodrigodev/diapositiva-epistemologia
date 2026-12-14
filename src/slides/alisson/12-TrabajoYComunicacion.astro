@@ -2,11 +2,11 @@
 import { Briefcase } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 const casos = [
-  { tarea: "Seleccionar personal", imagen: "seleccion-azul", riesgo: "Al filtrar currículums, la IA puede repetir sesgos de contrataciones anteriores.", revision: "Revisar por qué se descartó a cada postulante." },
-  { tarea: "Publicar una entrevista", imagen: "entrevista", riesgo: "Al transcribir el audio, la IA puede atribuir una frase a otra persona.", revision: "Escuchar la grabación y comprobar quién habló." },
+  { tarea: "Seleccionar personal", imagen: "seleccion-azul", riesgo: "Si antes se contrataba a personas con un mismo perfil, la IA puede seguir prefiriéndolo.", revision: "Hay que revisar cómo se eligió a los candidatos." },
+  { tarea: "Publicar una entrevista", imagen: "entrevista", riesgo: "La IA puede pasar una grabación a texto. ¿Cómo comprobamos una cita?", revision: "Volver al audio y revisar quién habló y en qué contexto." },
 ];
 ---
-<Slide bloque="Transformación del conocimiento" icono={Briefcase} seccion="5.3 y 5.4 · Trabajo y comunicación" titulo="¿Quién revisa lo que hace la IA?" fuente="Monografía, apartados 5.3 y 5.4 · D.S. N.º 115-2025-PCM, art. 24.1">
+<Slide bloque="Transformación del conocimiento" icono={Briefcase} seccion="Trabajo y comunicación" titulo="¿Quién revisa lo que hace la IA?" fuente="Monografía, apartados 5.3 y 5.4 · D.S. N.º 115-2025-PCM, art. 24.1">
   <div class="grid gap-6 min-[780px]:grid-cols-2">
     {casos.map(({ tarea, imagen, riesgo, revision }, i) => (
       <div class="revelar" style={`--demora:${200 + i * 850}ms`}>

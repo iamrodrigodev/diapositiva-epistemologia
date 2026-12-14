@@ -15,8 +15,9 @@ function ir(i: number) {
   i = Math.max(0, Math.min(slides.length - 1, i));
   const hash = `#${i + 1}`;
   if (location.hash !== hash) history.replaceState(null, "", hash);
-  if (i === actual) return;
   const foco = document.activeElement;
+  if (foco?.hasAttribute("data-seg")) segs[i].focus({ preventScroll: true });
+  if (i === actual) return;
   actual = i;
   slides.forEach((s, k) => (s.hidden = k !== i));
   const bloque = slides[i].dataset.bloque!;

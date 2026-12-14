@@ -2,14 +2,14 @@
 import { Shuffle } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 const cambios = [
-  ["Búsqueda", "fuentes", "Un resumen puede ocultar desacuerdos entre autores."],
+  ["Búsqueda", "fuentes", "¿Qué desacuerdos entre autores se pierden en el resumen?"],
   ["Educación", "estudio", "¿Puede el alumno explicar lo que entregó?"],
-  ["Trabajo", "tareas", "Al delegar una tarea, hay que revisar el resultado."],
-  ["Confianza", "verificacion-azul", "¿Quién verificó los datos antes de firmar?"],
-  ["Creación", "multimedia", "Crear imágenes y audios falsos resulta más fácil."],
+  ["Trabajo", "tareas", "¿Qué tarea hace la IA y quién revisa el resultado?"],
+  ["Confianza", "verificacion-azul", "¿Se usó IA para escribir el texto firmado?"],
+  ["Creación", "multimedia", "¿Esa imagen o ese audio podrían ser falsos?"],
 ];
 ---
-<Slide bloque="Transformación del conocimiento" icono={Shuffle} seccion="5.5 · Cambios culturales" titulo="¿Qué cambia cuando cualquiera puede generar contenido?" fuente="Monografía, apartado 5.5">
+<Slide bloque="Transformación del conocimiento" icono={Shuffle} seccion="Cambios en la vida diaria" titulo="¿Qué tenemos que revisar cuando usamos IA?" fuente="Monografía, apartado 5.5">
   <ul class="grid gap-4 min-[480px]:grid-cols-2 min-[780px]:grid-cols-5">
     {cambios.map(([nombre, imagen, texto], i) => (
       <li class="revelar grid grid-cols-[5rem_1fr] items-center gap-3 min-[480px]:block" style={`--demora:${220 + i * 320}ms`}>
@@ -21,5 +21,5 @@ const cambios = [
       </li>
     ))}
   </ul>
-  <p class="revelar mt-pila border-t border-line pt-4 font-display text-lead font-bold" style="--demora:1900ms">El esfuerzo se desplaza hacia la verificación. <span class="text-sky">¿De dónde viene cada dato?</span></p>
+  <p class="revelar mt-pila border-t border-line pt-4 font-display text-lead font-bold" style="--demora:1900ms">Un texto puede sonar convincente y contener errores. <span class="text-sky">¿De dónde viene cada dato?</span></p>
 </Slide>

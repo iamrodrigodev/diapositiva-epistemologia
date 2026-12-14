@@ -15,8 +15,8 @@ const btn = "grid size-9 shrink-0 touch-manipulation place-items-center rounded-
       {grupos.map((b) => (
         <li class="flex items-center" title={b.nombre}>
           {b.idx.map((i) => (
-            <button data-seg type="button" aria-label={`Ir a la diapositiva ${i}: ${b.nombre}`} class="group grid h-8 min-w-[24px] cursor-pointer touch-manipulation place-items-center px-0.5 focus-visible:outline-2 focus-visible:outline-amber disabled:cursor-not-allowed">
-              <span class="block h-2.5 w-3.5 rounded-xs bg-(--c) opacity-70 ring-1 ring-white/40 transition-[height,opacity,box-shadow] duration-200 group-enabled:group-hover:h-4 group-enabled:group-hover:opacity-100 group-disabled:opacity-35 group-data-hecho:opacity-100 group-data-actual:h-5 group-data-actual:opacity-100 group-data-actual:ring-2 group-data-actual:ring-white" style={`--c:${expositor(i).color}`}></span>
+            <button data-seg type="button" aria-label={`Ir a la diapositiva ${i}: ${b.nombre}`} class="group grid h-8 min-w-[24px] cursor-pointer touch-manipulation place-items-center px-0.5 focus-visible:outline-hidden">
+              <span class="block h-2.5 w-3.5 rounded-xs bg-(--c) opacity-70 ring-1 ring-white/40 transition-[height,opacity,box-shadow] duration-200 group-hover:opacity-100 group-data-hecho:opacity-100 group-data-actual:h-5 group-data-actual:opacity-100 group-data-actual:ring-2 group-data-actual:ring-white group-focus-visible:opacity-100 group-focus-visible:ring-3 group-focus-visible:ring-white" style={`--c:${expositor(i).color}`}></span>
             </button>
           ))}
         </li>

@@ -2,18 +2,18 @@
 import { ListChecks } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 const propuestas = [
-  ["Pruebas adicionales", "rostros-azul", "Exigir más que una coincidencia facial para detener o sancionar."],
-  ["Etiquetado", "etiqueta", "Identificar el contenido institucional generado con IA."],
-  ["Auditoría anual", "seleccion-azul", "Revisar sesgos al contratar y publicar un resumen."],
-  ["Evaluación universitaria", "examen", "Reservar una parte sin asistencia y declarar el uso de IA."],
+  ["Pruebas adicionales", "rostros-azul", "Pedir otras pruebas antes de detener o sancionar por una coincidencia facial."],
+  ["Etiquetado", "etiqueta", "Indicar cuándo una institución publica contenido generado con IA."],
+  ["Auditoría anual", "seleccion-azul", "Comprobar si la selección discrimina y publicar un resumen."],
+  ["Evaluación universitaria", "examen", "Evaluar una parte sin ayuda y pedir que se declare cómo se usó la IA."],
 ];
 ---
-<Slide bloque="Regulación en el Perú" icono={ListChecks} seccion="6.3 · Propuestas del grupo" titulo="Cinco propuestas para proteger a las personas" fuente="Monografía, apartado 6.3 · Propuestas del grupo a partir del D.S. N.º 115-2025-PCM">
+<Slide bloque="Regulación en el Perú" icono={ListChecks} seccion="Uso responsable de la IA en el Perú" titulo="¿Qué propone nuestro grupo?" fuente="Monografía, apartado Uso responsable de la IA en el Perú a partir del D.S. N.º 115-2025-PCM">
   <div class="grid items-center gap-6 min-[780px]:grid-cols-[.85fr_1.6fr]">
     <div class="revelar" style="--demora:200ms">
       <img class="acercar size-[clamp(7rem,23vh,12rem)] rounded-xl ring-1 ring-white/20" src="/img/revision.webp" alt="Una persona revisa dos postulaciones" />
       <h3 class="mt-3 font-display text-[1.35rem] leading-tight font-bold text-amber">1. Revisión humana</h3>
-      <p class="mt-2 text-slide leading-snug">Un postulante descartado podría pedir que alguien con autoridad para cambiar la decisión revise su caso en un plazo definido.</p>
+      <p class="mt-2 text-slide leading-snug">Si la IA descarta a un postulante, proponemos que pueda pedir una revisión. La persona que revise el caso tendría un plazo para responder y podría cambiar el resultado.</p>
     </div>
     <ol start="2" class="grid gap-3">
       {propuestas.map(([titulo, imagen, texto], i) => (

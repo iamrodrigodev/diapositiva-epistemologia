@@ -2,20 +2,20 @@
 import { Cpu, ChevronRight } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 const proceso = [
-  ["programa", "Tecnología blanda", "El modelo y las pautas indican cuándo dar una pista."],
-  ["servidores", "Tecnología dura", "Los procesadores ejecutan los cálculos."],
-  ["pista", "La pista del tutor", "«¿Qué operación usarías primero?»"],
+  ["programa", "Tecnología blanda", "Las instrucciones indican cuándo dar una pista."],
+  ["servidores", "Tecnología dura", "Los procesadores y servidores hacen los cálculos."],
+  ["pista", "El alumno", "Recibe una pista para seguir razonando."],
 ];
 const rasgos = [
-  ["Datos", "Depende de los ejemplos de entrenamiento."],
-  ["Probabilidad", "Puede equivocarse."],
+  ["Datos", "Aprende de ejemplos."],
+  ["Probabilidad", "Lo más probable puede ser falso."],
   ["Transparencia", "Cuesta explicar cada respuesta."],
-  ["Adaptación", "Aprende otras tareas."],
+  ["Adaptación", "Se ajusta a otras tareas con nuevos datos."],
   ["Infraestructura", "Necesita equipos y energía."],
-  ["Escala", "Llega a miles de alumnos."],
+  ["Escala", "Puede repetir un error miles de veces."],
 ];
 ---
-<Slide bloque="La IA como tecnología" icono={Cpu} seccion="4.1 y 4.2 · La IA como tecnología" titulo="¿Cómo genera una pista un tutor de IA?" fuente="Monografía, apartados 4.1 y 4.2 · Bunge · Guevara Cely y Castellanos · Russell y Norvig">
+<Slide bloque="La IA como tecnología" icono={Cpu} seccion="Programas y equipos" titulo="¿Cómo genera una pista un tutor de IA?" fuente="Monografía, apartados 4.1 y 4.2 · Bunge · Guevara Cely y Castellanos · Russell y Norvig">
   <ol class="grid gap-6 min-[780px]:grid-cols-3">
     {proceso.map(([imagen, titulo, texto], i) => (
       <li class="revelar relative text-center" style={`--demora:${200 + i * 520}ms`}>

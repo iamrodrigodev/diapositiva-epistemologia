@@ -1,54 +1,70 @@
 ---
-import { ChartNoAxesColumn, GraduationCap, Users } from "@lucide/astro";
+import { GraduationCap } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import { col, ico } from "../../ui";
 
-const barras = [
-  { grupo: "Asistente general (GPT-4)", practica: 48, prueba: -17 },
-  { grupo: "Tutor guiado", practica: 127, prueba: null },
+const grupos = [
+  { nombre: "Asistente general", ayuda: "GPT-4 daba respuestas.", imagen: "respuesta", practica: 48, prueba: -17 },
+  { nombre: "Tutor guiado", ayuda: "Daba pistas para razonar.", imagen: "pista", practica: 127, prueba: null },
 ];
+const etapas = [
+  { clave: "practica", titulo: "Práctica con ayuda", demora: 400 },
+  { clave: "prueba", titulo: "Prueba sin ayuda", demora: 1800 },
+] as const;
+
+// Misma escala en las dos columnas. Un valor sin cifra se describe sin dibujar una barra.
 const minimo = -25;
 const maximo = 150;
-const porcentaje = (valor: number) => 100 * valor / (maximo - minimo);
+const escala = (valor: number) => 100 * valor / (maximo - minimo);
 ---
-
-<Slide bloque="Transformación del conocimiento" icono={GraduationCap} seccion="5.1 Aprendizaje con asistencia" titulo="¿Qué pasa cuando se retira la ayuda?" fuente="Monografía, apartado 5.1 y figura 2 · Bastani et al. (2025)">
-  <div class="grid items-center gap-x-12 gap-y-6 min-[780px]:grid-cols-[1fr_1.35fr] min-[780px]:max-[900px]:gap-x-5">
-    <div>
-      <img src="/img/matematicas-aula.webp" alt="Estudiante practicando matemáticas" class="acercar mb-3 size-[clamp(6rem,20vh,11rem)] rounded-xl ring-1 ring-white/20" />
-      <h3 class={col}><Users class={ico} />Matemáticas en Turquía</h3>
-      <p class="mt-2 text-slide leading-snug text-body">Cerca de mil alumnos de secundaria practicaron con recursos habituales, con GPT-4 o con un tutor que daba pistas.</p>
-      <p class="revelar mt-3 font-display text-lead font-bold text-amber" style="--demora:1450ms">Todos rindieron la prueba final sin ayuda.</p>
-    </div>
-    <figure style={`--cero:${porcentaje(-minimo)}%`}>
-      <figcaption class={col}><ChartNoAxesColumn class={ico} />Frente al grupo con recursos habituales</figcaption>
-      <div class="mt-3 space-y-3">
-        {([['Durante la práctica', 'practica'], ['Prueba sin ayuda', 'prueba']] as const).map(([momento, medida], etapa) => (
-          <div class="revelar" style={etapa ? "--demora:1550ms" : "--demora:350ms"}>
-            <h4 class="mb-1 text-meta font-bold tracking-[0.12em] text-fg uppercase">{momento}</h4>
-            <ul class="grid gap-1">
-            {barras.map((b) => {
-              const v = b[medida];
-              return (
-                <li class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3">
-                  <p class="text-slide leading-tight text-body">
-                    {b.grupo}<br />
-                    <strong class:list={["font-display", v !== null && v < 0 ? "text-amber" : "text-sky"]}>
-                      {v === null ? "Sin diferencia importante" : `${v > 0 ? "+" : "−"}${Math.abs(v)} %`}
-                    </strong>
-                  </p>
-                  <div aria-hidden="true" class="relative h-[clamp(1.5rem,4.5vh,2.5rem)]">
-                    <span class="absolute inset-y-0 left-(--cero) border-l border-body"></span>
-                    {v !== null && <span class:list={["absolute inset-y-1 animate-draw motion-reduce:animate-none", v < 0 ? "origin-right bg-amber" : "origin-left bg-sky"]} style={`animation-delay:${etapa ? 1800 : 600}ms;left:${porcentaje(Math.min(0, v) - minimo)}%;width:${porcentaje(Math.abs(v))}%`} />}
-                  </div>
-                </li>
-              );
-            })}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <p class="mt-4 text-meta leading-snug text-body">Los porcentajes comparan el rendimiento de los grupos.</p>
-    </figure>
+<Slide bloque="Transformación del conocimiento" icono={GraduationCap} seccion="Aprender matemáticas con IA" titulo="¿Aprendieron más los que practicaron con IA?" fuente="Monografía, pp. 13–14, figura 2 · Bastani et al. (2025)">
+  <div class="flex items-center gap-4">
+    <img src="/img/matematicas-aula.webp" alt="" class="acercar size-16 rounded-xl ring-1 ring-white/20" />
+    <p class="text-slide leading-snug text-body">Cerca de mil estudiantes de secundaria en Turquía practicaron en tres grupos. Cada porcentaje compara el rendimiento con el del grupo que usó <strong class="text-amber">los recursos habituales</strong>.</p>
   </div>
+  <table class="my-4 w-full table-fixed text-left leading-tight" style={`--cero:${escala(-minimo)}%`}>
+    <thead>
+      <tr class="text-slide">
+        <th scope="col" class="w-[31%] pb-2">Ayuda al practicar</th>
+        {etapas.map(({ titulo }) => <th scope="col" class="pb-2 pl-3">{titulo}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {grupos.map((grupo) => (
+        <tr class="border-t border-line">
+          <th scope="row" class="py-3">
+            <div class="flex items-center gap-3">
+              <img src={`/img/${grupo.imagen}.webp`} alt="" class="hidden size-12 rounded-lg min-[900px]:block" />
+              <div>
+                <p class="font-display text-slide font-bold">{grupo.nombre}</p>
+                <p class="mt-1 font-normal text-body">{grupo.ayuda}</p>
+              </div>
+            </div>
+          </th>
+          {etapas.map(({ clave, demora }) => {
+            const valor = grupo[clave];
+            return (
+              <td class="py-3 pl-3">
+                <div class="revelar" style={`--demora:${demora}ms`}>
+                  {valor === null ? (
+                    <p class="text-slide font-semibold text-body">Sin diferencia importante</p>
+                  ) : (
+                    <>
+                      <p class:list={["font-display text-lead font-extrabold", valor < 0 ? "text-amber" : "text-sky"]}>
+                        {valor < 0 ? `Cerca de ${Math.abs(valor)} % menos` : `${valor} % más`}
+                      </p>
+                      <div aria-hidden="true" class="relative mt-1 h-5 rounded-sm bg-bar/60">
+                        <span class="absolute inset-y-0 left-(--cero) border-l-2 border-fg"></span>
+                        <span class:list={["absolute inset-y-0.5 animate-draw motion-reduce:animate-none", valor < 0 ? "origin-right bg-amber" : "origin-left bg-sky"]} style={`animation-delay:${demora+150}ms;left:${escala(Math.min(0, valor) - minimo)}%;width:${escala(Math.abs(valor))}%`} />
+                      </div>
+                    </>
+                  )}
+                </div>
+              </td>
+            );
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="revelar border-t border-line pt-3 font-display text-lead font-bold text-balance" style="--demora:2750ms">El grupo que recibió respuestas rindió mejor al practicar, pero peor al resolver solo.</p>
 </Slide>

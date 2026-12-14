@@ -36,16 +36,42 @@
 | 7 | Problema, necesidad y usos | 3.1 a 3.3 | Procesar volúmenes enormes de datos y tener información manejable para decidir. Salud, finanzas, educación, comercio, comunicaciones |
 | 8 | La IA como tecnología | 4.1 y 4.2 | Blanda y dura. Seis características: datos, probabilística, poco transparente, adaptable, infraestructura, escala |
 | 9 | Funciones de la ciencia y reconocimiento facial | 4.3 | Describir, explicar, predecir, controlar. El reconocimiento facial como caso: falsos positivos y negativos |
-| 10 | El experimento de aprendizaje | 5.1, Figuras 2 y 3 | Bastani et al. (2025): +48 % y +127 % durante la práctica. Sin ayuda, el asistente general quedó 17 % por debajo del grupo base y el tutor guiado quedó sin diferencia importante |
+| 10 | El experimento de aprendizaje | 5.1, Figuras 2 y 3 | Bastani et al. (2025): +48 % y +127 % durante la práctica. En la prueba sin ayuda, quienes usaron el asistente general rindieron cerca de un 17 % menos que el grupo de referencia. Quienes recibieron pistas no mostraron una diferencia importante frente a ese grupo |
 | 11 | Dependencia y autonomía | 5.2 | La autonomía intelectual como algo observable. Qué tipo de ayuda se pide |
 
 **Guía oral de Adriana**
 
-- **7.** «Si solo leemos “todavía no llega”, ¿a quién enviamos el reclamo?» Señala el paquete y el reintegro. Clasificar cientos de mensajes ayuda si permite resolver cada caso.
-- **8.** Sigue las imágenes de izquierda a derecha. Las pautas orientan al tutor, el equipo ejecuta el cálculo y el alumno recibe una pista.
-- **9.** «Podemos anticipar cuántos libros harán falta. ¿Cómo averiguamos por qué?» Compara las dos posibles causas. En el ejemplo facial, recuerda que confundir a dos personas puede perjudicar a un inocente.
-- **10.** Lee primero las barras de práctica y luego las de la prueba sin ayuda. Todos los porcentajes se comparan con el grupo de recursos habituales. La figura 3 del PDF añade que, en 57 problemas, los errores lógicos fueron más frecuentes que los aritméticos.
-- **11.** Lee las dos peticiones en voz alta. Pregunta cuál deja al estudiante la tarea de defender su argumento.
+**7 · Dos reclamos iguales (pp. 9–10)**
+
+«Imaginen que recibimos cientos de reclamos. Dos clientes escriben lo mismo, “todavía no llega”. ¿Qué esperan? Uno espera un pedido y el otro, que le devuelvan el dinero. La IA puede agrupar ambos mensajes como demoras. Eso sirve para contarlos. Pero si los mandamos al mismo equipo, podemos retrasar la devolución. La empresa necesita saber a quién enviar cada caso para resolverlo a tiempo».
+
+**8 · Cómo funciona el tutor (pp. 11–12)**
+
+«Pensemos en un tutor que nos da una pista. Alguien tuvo que decidir cuándo convenía darla. Esa pauta y el modelo forman la parte blanda. Los equipos que hacen los cálculos forman la parte dura. Dos instituciones pueden usar el mismo modelo y obtener resultados distintos si cambian las pautas o los equipos disponibles».
+
+**9 · La biblioteca (pp. 12–13)**
+
+«¿Cuántos libros se prestaron el semestre pasado? Eso lo vemos en los registros. Con esos datos podemos estimar cuántos harán falta y decidir si compramos más. Ahora, ¿por qué aumentaron los préstamos? Tal vez cambiaron las lecturas del curso o faltaban libros en otra sede. Para saber cuál fue la causa hay que investigar. Podemos acertar la cantidad sin saber el motivo».
+
+*Al mostrar los rostros.* «Si el sistema confunde a dos personas, ¿qué pasa si alguien usa ese resultado para acusar a una de ellas? Importa también cuánto cuesta equivocarse».
+
+**10 · Cómo leer el gráfico (pp. 13–15)**
+
+*Empieza por el grupo de referencia. Sigue cada fila de izquierda a derecha.*
+
+«En Turquía, cerca de mil estudiantes de secundaria practicaron matemáticas. Un grupo usó sus recursos habituales. A ese grupo lo usamos como referencia para leer todas las cifras».
+
+«Miren la primera fila. Con el asistente general, el grupo rindió un 48 % más durante la práctica. Cuando todos hicieron la prueba sin ayuda, ese grupo rindió cerca de un 17 % menos que el de referencia».
+
+«Ahora miren la segunda fila. El tutor daba pistas para que el alumno razonara. Con él rindieron un 127 % más en la práctica. En la prueba sin ayuda, no hubo una diferencia importante frente al grupo de referencia. Por eso importa cómo se ofrece la ayuda y qué puede hacer el alumno cuando se la quitamos».
+
+*Si preguntan por las cifras.* El 17 % compara a dos grupos en la prueba final. Los porcentajes expresan diferencias relativas entre grupos. La figura 2 describe el resultado final del tutor como «sin diferencia importante», sin precisar un porcentaje. El estudio se hizo en matemáticas y en un contexto concreto.
+
+*Si preguntan por los errores.* La figura 3 muestra que, en 57 problemas, los errores lógicos fueron más frecuentes que los aritméticos.
+
+**11 · Qué ayuda pedir (p. 15)**
+
+«Si pido que la IA escriba mi argumento, le dejo todo el trabajo. Si ya lo escribí y pregunto qué parte es débil, todavía me toca defenderla o cambiarla. ¿Puedo explicar mi respuesta, comprobar en qué se basa y corregirla si encuentro nuevos datos? Eso es lo que entendemos por autonomía».
 
 **Pase:** «Una buena herramienta deja a la persona en condiciones de comprobar el resultado. Alisson va a explicar cómo proteger esa capacidad cuando la decisión afecta a alguien más».
 
@@ -61,11 +87,29 @@
 
 **Guía oral de Alisson**
 
-- **12.** «Si la empresa siempre contrató perfiles parecidos, ¿qué aprenderá el filtro?» Después pasa al periodista que vuelve a escuchar la entrevista antes de publicar.
-- **13.** Usa un resumen que reúne textos de autores que discrepan. Pregunta qué se pierde cuando el lector recibe una sola respuesta.
-- **14.** Ubica la selección de personal en el riesgo alto. Según la monografía, Perú promueve el uso de la IA y la Unión Europea busca armonizar el mercado y proteger derechos. Compara cómo aborda cada marco las sanciones.
-- **15.** Retoma al postulante descartado. El grupo propone que pueda solicitar una revisión con plazo y que el revisor tenga acceso a los documentos y autoridad para modificar el resultado. Extiende el ejemplo al crédito, la salud y la educación.
-- **16.** Vuelve a la pregunta de la portada. «Si alguien me pregunta de dónde saqué un dato, ¿puedo mostrar la fuente, explicar lo que entendí y corregirlo si me equivoqué?»
+**12 · Quién revisa (p. 16)**
+
+«Si una empresa contrató sobre todo a personas con un mismo perfil, ¿qué puede aprender la IA de esos datos? Puede seguir favoreciendo ese perfil. En una entrevista también hay que revisar el resultado. Antes de publicar la transcripción, alguien debe escuchar el audio y comprobar quién habló y en qué contexto».
+
+**13 · Cómo cambia la confianza (p. 17)**
+
+«Cuando comparamos varias fuentes, vemos en qué discrepan los autores. Si recibimos un solo resumen, esas diferencias pueden desaparecer. Algo parecido pasa en clase. Podemos leer un buen trabajo y todavía preguntarnos si quien lo entregó sabe explicarlo. Por eso ahora dedicamos más esfuerzo a comprobar lo que recibimos».
+
+**14 · Cómo entender el riesgo (pp. 17–18)**
+
+«El reglamento peruano distingue tres niveles. Hay usos prohibidos, otros que exigen condiciones y otros de riesgo aceptable. Pensemos en la contratación. Es de riesgo alto porque afecta a personas. La supervisión exige que alguien pueda detener, corregir o invalidar la decisión del sistema».
+
+«Perú y la Unión Europea comparten el enfoque de riesgo. El reglamento peruano remite a la Ley N.º 29733 y a la responsabilidad de los funcionarios. El europeo fija multas propias. Las cantidades que ven corresponden al máximo para las infracciones más graves».
+
+**15 · Qué propone el grupo (pp. 18–19)**
+
+«Si la IA me deja fuera de una selección, ¿cómo pido que una persona revise mi caso? Según nuestra monografía, el reglamento exige supervisión, pero deja pendiente el procedimiento para pedir esa revisión. Proponemos que quien revise tenga los documentos originales, un plazo para responder y autoridad para cambiar la decisión. Esto también se aplicaría al crédito, la salud y la educación».
+
+*Señala las otras cuatro imágenes.* «También proponemos exigir pruebas adicionales a la coincidencia facial, identificar el contenido institucional generado con IA, revisar cada año si hay discriminación al contratar y reservar parte de la evaluación universitaria para el trabajo sin ayuda».
+
+**16 · Cierre (pp. 20–21)**
+
+«Volvamos a la pregunta del inicio. ¿Qué razones tenemos para confiar en una respuesta de la IA? Si alguien me pregunta de dónde saqué un dato, ¿puedo mostrarle la fuente, explicarlo y corregirlo si me equivoqué? El valor de la ayuda depende de qué tarea le dejamos a la IA y de quién puede comprobar el resultado».
 
 ## Dueño de cada dato
 

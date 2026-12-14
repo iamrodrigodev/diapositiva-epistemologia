@@ -2,30 +2,30 @@
 import { BookOpen } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 const funciones = [
-  ["Describir", "¿Cuántos libros se prestaron?"],
-  ["Explicar", "¿Cambió la bibliografía o faltan libros en otra sede?"],
-  ["Predecir", "¿Cuántos se pedirán en exámenes?"],
-  ["Controlar", "¿Cuántos ejemplares conviene comprar?"],
+  ["Describir", "¿Cuántos libros se prestaron el semestre pasado?"],
+  ["Predecir", "¿Cuántos se pedirán el próximo semestre?"],
+  ["Controlar", "Con ese cálculo, la biblioteca compra más ejemplares."],
 ];
 ---
-<Slide bloque="La IA como tecnología" icono={BookOpen} seccion="4.3 · Funciones de la ciencia" titulo="¿Acertar un pronóstico significa entender la causa?" fuente="Monografía, apartado 4.3 · Bunge (s. f.), pp. 30 y 31">
-  <div class="grid items-center gap-6 min-[780px]:grid-cols-[auto_1fr]">
-    <img class="acercar mx-auto size-[clamp(9rem,28vh,15rem)] rounded-xl ring-1 ring-white/20" src="/img/biblioteca.webp" alt="Biblioteca universitaria" />
-    <div>
-      <h3 class="mb-3 font-display text-lead font-bold">Los préstamos en la biblioteca</h3>
-      <dl class="grid gap-2">
-        {funciones.map(([nombre, pregunta], i) => (
-          <div class="revelar grid grid-cols-[6rem_1fr] gap-3 text-slide leading-snug" style={`--demora:${200 + i * 300}ms`}>
-            <dt class:list={["font-bold", nombre === "Explicar" ? "text-amber" : "text-sky"]}>{nombre}</dt>
-            <dd class="text-body">{pregunta}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
+<Slide bloque="La IA como tecnología" icono={BookOpen} seccion="Las funciones de la ciencia en la biblioteca" titulo="¿Por qué aumentaron los préstamos de libros?" fuente="Monografía, apartado 4.3, pp. 12–13 · Bunge (s. f.), pp. 30–31">
+  <div class="grid items-center gap-5 min-[780px]:grid-cols-[auto_1fr]">
+    <img class="acercar mx-auto size-[clamp(9rem,27vh,15rem)] rounded-xl ring-1 ring-white/20" src="/img/biblioteca.webp" alt="Biblioteca universitaria" />
+    <dl class="grid gap-3 text-slide leading-snug">
+      {funciones.map(([nombre, pregunta], i) => (
+        <div class="revelar grid grid-cols-[6rem_1fr] gap-3" style={`--demora:${200 + i * 350}ms`}>
+          <dt class="font-bold text-sky">{nombre}</dt>
+          <dd class="text-body">{pregunta}</dd>
+        </div>
+      ))}
+      <div class="revelar grid grid-cols-[6rem_1fr] gap-3 border-t border-line pt-3" style="--demora:1400ms">
+        <dt class="font-bold text-amber">Explicar</dt>
+        <dd>¿Cambió la lista de lecturas o faltaban libros en otra sede? Hay que comprobar ambas posibilidades.</dd>
+      </div>
+    </dl>
   </div>
-  <p class="revelar my-4 font-display text-lead font-bold text-amber" style="--demora:1500ms">La IA puede predecir cuántos libros se pedirán y equivocarse sobre el motivo.</p>
-  <div class="revelar flex items-center gap-4 border-t border-line pt-4" style="--demora:2000ms">
+  <p class="revelar my-4 font-display text-lead font-bold text-amber" style="--demora:1950ms">La IA puede acertar cuántos libros se pedirán sin saber por qué.</p>
+  <div class="revelar flex items-center gap-4 border-t border-line pt-3" style="--demora:2400ms">
     <img class="size-16 rounded-lg" src="/img/rostros-azul.webp" alt="" />
-    <p class="text-slide leading-snug text-body">En reconocimiento facial, un <strong class="text-fg">falso positivo</strong> confunde a dos personas. Un <strong class="text-fg">falso negativo</strong> separa dos fotos de la misma persona.</p>
+    <p class="text-[1.05rem] leading-snug text-body">Al comparar fotos, un <strong class="text-fg">falso positivo</strong> confunde a dos personas distintas. Un <strong class="text-fg">falso negativo</strong> ocurre cuando el sistema no reconoce a la misma persona en dos fotos.</p>
   </div>
 </Slide>

@@ -10,14 +10,14 @@ const usos = [
   ["Comunicación", "Transcribir audios"],
 ];
 ---
-<Slide bloque="Problema y necesidad" icono={Target} seccion="3.1 a 3.3 · Problema y necesidad" titulo="Dos clientes escriben «Todavía no llega»" fuente="Monografía, apartados 3.1 a 3.3">
+<Slide bloque="Aplicaciones de la IA" icono={Target} seccion="Clasificar reclamos y decidir quién los atiende" titulo="Dos clientes escriben «Todavía no llega»" fuente="Monografía, apartados 3.1 a 3.3">
   <div class="grid gap-y-pila">
-    <p class="text-slide text-body">La IA agrupa ambos reclamos como <strong class="text-amber">demora</strong>. ¿Qué espera cada cliente?</p>
+    <p class="text-slide text-body">Una empresa recibe <strong class="text-amber">cientos de reclamos</strong>. La IA los agrupa por tema. ¿Basta con marcar estos dos como «demora»?</p>
     <div class="grid gap-6 min-[780px]:grid-cols-2">
-      <Ejemplo imagen="envio" titulo="Espera su pedido">El equipo de envíos comprueba dónde está el paquete.</Ejemplo>
-      <Ejemplo imagen="reintegro" titulo="Espera su dinero" segundo>El equipo de pagos revisa si se hizo el reintegro.</Ejemplo>
+      <Ejemplo imagen="envio" titulo="Un pedido">El primer cliente espera que llegue lo que compró.</Ejemplo>
+      <Ejemplo imagen="reintegro" titulo="Una devolución" segundo>El segundo espera que le devuelvan el dinero de un pago cancelado.</Ejemplo>
     </div>
-    <p class="revelar font-display text-lead font-bold" style="--demora:1400ms">La IA ordena los mensajes. El contexto permite decidir quién debe atenderlos.</p>
+    <p class="revelar font-display text-lead font-bold" style="--demora:1400ms">Si los dos mensajes llegan al mismo equipo, la devolución puede retrasarse.</p>
     <ul class="grid grid-cols-2 gap-3 border-t border-line pt-4 min-[780px]:grid-cols-5">
       {usos.map(([sector, uso], i) => (
         <li class="revelar" style={`--demora:${1600 + i * 100}ms`}>
