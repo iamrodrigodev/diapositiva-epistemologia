@@ -8,6 +8,7 @@ if (root) {
   const byId = new Map(nodes.map((n) => [n.dataset.id!, n]));
   const layerSize = [4, 6, 6, 4];
   const pick = (n: number) => Math.floor(Math.random() * n);
+  const reducirMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
   const xy = (id: string) => (id === "out" ? "880,350" : `${byId.get(id)!.dataset.x},${byId.get(id)!.dataset.y}`);
   let timers: number[] = [];
   let touched = 0;
@@ -20,6 +21,11 @@ if (root) {
     timers.forEach(clearTimeout);
     timers = [];
     nodes.forEach((n) => n.classList.remove("on"));
+    if (reducirMovimiento.matches) {
+      ids.forEach((id) => byId.get(id)!.classList.add("on"));
+      ruta.setAttribute("points", [...ids, "out"].map(xy).join(" "));
+      return;
+    }
     ruta.setAttribute("points", "");
     ids.forEach((id, k) => timers.push(window.setTimeout(() => {
       byId.get(id)!.classList.add("on");
@@ -41,7 +47,6 @@ if (root) {
     n.addEventListener("pointerleave", () => hot(id, false));
     n.addEventListener("focus", () => hot(id, true));
     n.addEventListener("blur", () => hot(id, false));
-    if (id === "out") return;
     const act = () => { touched = Date.now(); const [c, i] = id.split("-").map(Number); trace(c, i); };
     n.addEventListener("click", act);
     n.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); act(); } });
@@ -56,7 +61,7 @@ if (root) {
     verified = !verified;
     const color = verified ? "#8ff0c6" : "#ffc94d";
     q("#out-mark").textContent = verified ? "✓" : "?";
-    q("#out-label").textContent = verified ? "verificada" : "¿justificada?";
+    out.setAttribute("aria-pressed", String(verified));
     q("#out-label").setAttribute("fill", color);
     q("#out-dot").setAttribute("fill", color);
     q("#out-halo").setAttribute("fill", color);
@@ -67,7 +72,7 @@ if (root) {
 
   trace(0, pick(4));
   // Se anima sola; si alguien toca la red, espera unos segundos antes de seguir.
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => { if (Date.now() - touched > 6000) trace(0, pick(4)); }, 2800);
+  if (!reducirMovimiento.matches) {
+    setInterval(() => { if (!reducirMovimiento.matches && !root.closest("[hidden]") && Date.now() - touched > 6000) trace(0, pick(4)); }, 2800);
   }
 }

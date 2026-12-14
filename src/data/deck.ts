@@ -15,9 +15,9 @@ export const total = bloques.reduce((a, b) => a + b.n, 0);
 
 // Cada expositor expone hasta la diapositiva `hasta`, en orden. El color lo usan el footer y el índice.
 export const expositores = [
-  { nombre: "Rodrigo", carrera: "Ingeniería de Software", color: "#ffc94d", hasta: 6 },
-  { nombre: "Adriana", carrera: "Administración", color: "#5ee0ff", hasta: 11 },
-  { nombre: "Alisson", carrera: "Derecho", color: "#e5484d", hasta: 16 },
+  { nombre: "Rodrigo", color: "#ffc94d", hasta: 6 },
+  { nombre: "Adriana", color: "#5ee0ff", hasta: 11 },
+  { nombre: "Alisson", color: "#ff9397", hasta: 16 },
 ];
 export const expositor = (i: number) => expositores.find((e) => i <= e.hasta)!;
 

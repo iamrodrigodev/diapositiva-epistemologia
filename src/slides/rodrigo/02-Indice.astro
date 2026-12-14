@@ -17,11 +17,11 @@ const capitulos = bloques
   <ol class="grid gap-y-[clamp(0.15rem,0.8vh,0.5rem)]">
     {capitulos.map((c) => (
       <li class="animate-rise [animation-delay:calc(150ms+sibling-index()*70ms)] motion-reduce:animate-none">
-        <a href={`#${c.desde}`} class="grid grid-cols-[3rem_minmax(0,1fr)_7rem_auto] items-center gap-x-6 rounded-lg border-t border-white/20 px-3 py-[clamp(0.3rem,1.1vh,0.7rem)] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber">
+        <a href={`#${c.desde}`} class="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-lg border-t border-white/20 px-3 py-[clamp(0.3rem,1.1vh,0.7rem)] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber min-[740px]:grid-cols-[3rem_minmax(0,1fr)_7rem_auto] min-[740px]:gap-x-6">
           <span class="font-display text-lead font-extrabold text-amber">{c.cap || <Flag class="size-6" aria-label="Sin número" />}</span>
           <span class="font-display text-slide leading-tight font-bold text-fg">{c.titulo ?? c.nombre}</span>
-          <span class="text-meta text-muted tabular-nums">{c.n === 1 ? `Diap. ${c.desde}` : `Diap. ${c.desde}–${c.hasta}`}</span>
-          <span class="flex justify-end gap-4">
+          <span class="col-start-2 text-meta text-muted tabular-nums min-[740px]:col-start-auto">{c.n === 1 ? `Diap. ${c.desde}` : `Diap. ${c.desde}–${c.hasta}`}</span>
+          <span class="col-start-2 flex flex-wrap gap-x-4 gap-y-1 min-[740px]:col-start-auto min-[740px]:justify-end">
             {c.quienes.map((e) => (
               <span class="flex items-center gap-2 text-slide text-body">
                 <span class="size-3 rounded-xs ring-1 ring-white/40" style={`background:${e.color}`} aria-hidden="true"></span>{e.nombre}

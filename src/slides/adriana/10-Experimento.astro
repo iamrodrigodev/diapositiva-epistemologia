@@ -8,9 +8,12 @@ const barras = [
   { grupo: "Asistente general (GPT-4)", practica: 48, prueba: -17 },
   { grupo: "Tutor guiado", practica: 127, prueba: null },
 ];
+const minimo = -25;
+const maximo = 150;
+const porcentaje = (valor: number) => 100 * valor / (maximo - minimo);
 ---
 
-<Slide bloque="Transformación del conocimiento" icono={GraduationCap} seccion="5.1 Aprendizaje con asistencia" titulo="Practicar con el asistente no es aprender" fuente="Monografía, apartado 5.1 y Figuras 2 y 3; Bastani et al. (2025)">
+<Slide bloque="Transformación del conocimiento" icono={GraduationCap} seccion="5.1 Aprendizaje con asistencia" titulo="Rendir mejor en la práctica no garantiza aprender más" fuente="Monografía, apartado 5.1 y Figuras 2 y 3; Bastani et al. (2025)">
   <div class="grid items-center gap-x-12 gap-y-6 min-[900px]:grid-cols-[1fr_1.35fr]">
     <div>
       <h3 class={col}><Users class={ico} />El experimento</h3>
@@ -20,30 +23,34 @@ const barras = [
         <Fila etiqueta="Asistente" ancho="7.5rem">Asistente general basado en GPT-4</Fila>
         <Fila etiqueta="Tutor" ancho="7.5rem">Pautas diseñadas con profesores para hacer razonar</Fila>
       </dl>
-      <p class="mt-3 text-slide leading-snug text-body">El asistente acumuló <strong class="text-fg">errores lógicos</strong> en varios problemas. Quien aprende no sabe dónde buscarlos.</p>
+      <p class="mt-3 text-slide leading-snug text-body">En los 57 problemas analizados, los <strong class="text-fg">errores lógicos</strong> del asistente fueron más frecuentes que los aritméticos.</p>
     </div>
-    <figure>
+    <figure style={`--cero:${porcentaje(-minimo)}%`}>
       <figcaption class={col}><ChartNoAxesColumn class={ico} />Diferencia frente al grupo base</figcaption>
-      <div class="mt-4 grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-3">
-        {["Durante la práctica", "Prueba sin ayuda"].map((momento, m) => (
-          <>
-            <p class="col-span-full mt-2 text-meta font-bold tracking-[0.12em] text-fg uppercase">{momento}</p>
-            {barras.map((b, i) => {
-              const v = m === 0 ? b.practica : b.prueba;
+      <div class="mt-3 space-y-3">
+        {([['Durante la práctica', 'practica'], ['Prueba sin ayuda', 'prueba']] as const).map(([momento, medida]) => (
+          <div>
+            <h4 class="mb-1 text-meta font-bold tracking-[0.12em] text-fg uppercase">{momento}</h4>
+            <ul class="grid gap-1">
+            {barras.map((b) => {
+              const v = b[medida];
               return (
-                <>
-                  <p class="text-slide text-body">{b.grupo}</p>
-                  <div class="grid grid-cols-[1fr_4fr] items-center">
-                    <div class="flex justify-end">{v !== null && v < 0 && <span class="h-[clamp(1.5rem,4.5vh,2.5rem)] origin-right animate-draw bg-amber motion-reduce:animate-none" style={`width:${(-v / 30) * 100}%;animation-delay:${600 + i * 150}ms`} />}</div>
-                    <div class="flex items-center gap-3 border-l-2 border-white/60">
-                      {v !== null && v > 0 && <span class="h-[clamp(1.5rem,4.5vh,2.5rem)] origin-left animate-draw bg-sky motion-reduce:animate-none" style={`width:${(v / 127) * 70}%;animation-delay:${300 + i * 150}ms`} />}
-                      <span class:list={["font-display font-extrabold", v === null ? "pl-3 text-slide text-sky" : v < 0 ? "text-lead text-amber" : "text-lead text-sky"]}>{v === null ? "perjuicio mitigado" : `${v > 0 ? "+" : "−"}${Math.abs(v)} %`}</span>
-                    </div>
+                <li class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3">
+                  <p class="text-slide leading-tight text-body">
+                    {b.grupo}<br />
+                    <strong class:list={["font-display", v !== null && v < 0 ? "text-amber" : "text-sky"]}>
+                      {v === null ? "Sin diferencia importante" : `${v > 0 ? "+" : "−"}${Math.abs(v)} %`}
+                    </strong>
+                  </p>
+                  <div aria-hidden="true" class="relative h-[clamp(1.5rem,4.5vh,2.5rem)]">
+                    <span class="absolute inset-y-0 left-(--cero) border-l border-body"></span>
+                    {v !== null && <span class:list={["absolute inset-y-1 animate-draw motion-reduce:animate-none", v < 0 ? "origin-right bg-amber" : "origin-left bg-sky"]} style={`left:${porcentaje(Math.min(0, v) - minimo)}%;width:${porcentaje(Math.abs(v))}%`} />}
                   </div>
-                </>
+                </li>
               );
             })}
-          </>
+            </ul>
+          </div>
         ))}
       </div>
       <p class="mt-4 text-meta leading-snug text-body">Diferencias relativas entre grupos, no puntos sumados a la nota de cada alumno.</p>

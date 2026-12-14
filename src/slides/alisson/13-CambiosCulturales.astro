@@ -6,14 +6,14 @@ const cambios = [
   { nombre: "Búsqueda", antes: "Comparar varias fuentes", ahora: "Una sola respuesta resumida que puede borrar las discrepancias entre autores", icono: Search },
   { nombre: "Educación", antes: "Evaluar el producto", ahora: "Distinguir lo entregado de lo que comprende quien lo entrega", icono: GraduationCap },
   { nombre: "Trabajo", antes: "Tareas de personas", ahora: "Tareas repartidas entre personas y sistemas; vale más saber revisar", icono: Briefcase },
-  { nombre: "Confianza", antes: "La firma garantizaba", ahora: "Hay que saber cuándo un contenido se hizo con IA", icono: ShieldAlert },
+  { nombre: "Confianza", antes: "Confiar en la firma", ahora: "Comprobar lo que se afirma y saber cuándo se usó IA", icono: ShieldAlert },
   { nombre: "Creación", antes: "Producir era costoso", ahora: "Cualquiera produce textos, imágenes y audios, también falsos verosímiles", icono: Sparkles },
 ];
 ---
 
 <Slide bloque="Transformación del conocimiento" icono={Shuffle} seccion="5.5 Cambios culturales" titulo="El esfuerzo pasa de producir a verificar" fuente="Monografía, apartado 5.5" imagen={{ src: "/img/verificacion.webp", alt: "Un lápiz que escribe y una lupa grande que revisa la misma hoja" }}>
   <div class="grid gap-y-pila">
-    <ol class="grid grid-cols-5 gap-x-6">
+    <ol class="grid gap-x-6 gap-y-4 min-[420px]:grid-cols-2 min-[900px]:grid-cols-5">
       {cambios.map(({ nombre, antes, ahora, icono: Icono }) => (
         <li class="animate-rise [animation-delay:calc(200ms+sibling-index()*90ms)] motion-reduce:animate-none">
           <Icono class="size-7 text-amber" aria-hidden="true" />

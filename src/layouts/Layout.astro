@@ -15,10 +15,10 @@ const { bloque } = Astro.props;
     <link rel="icon" href="/icon.svg" />
     <title>La inteligencia artificial | Epistemología, Grupo 5</title>
   </head>
-  <body class="grid h-dvh overflow-hidden grid-rows-[auto_1fr_auto] bg-bar font-sans text-fg antialiased selection:bg-amber selection:text-bar">
+  <body class="grid h-dvh overflow-hidden grid-rows-[auto_minmax(0,1fr)_auto] bg-bar font-sans text-fg antialiased selection:bg-amber selection:text-bar">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-amber focus:px-3 focus:py-2 focus:text-bar">Saltar al contenido</a>
     <Header bloque={bloque} />
-    <main id="contenido" class="relative min-h-0 overflow-hidden bg-field bg-[radial-gradient(ellipse_60%_55%_at_80%_10%,#4a8dff66,transparent_70%),radial-gradient(ellipse_50%_50%_at_5%_100%,#1fc0d040,transparent_70%),linear-gradient(#ffffff0d_1px,transparent_1px),linear-gradient(90deg,#ffffff0d_1px,transparent_1px)] bg-size-[auto,auto,40px_40px,40px_40px]">
+    <main id="contenido" tabindex="0" class="relative overflow-y-auto bg-field bg-[radial-gradient(ellipse_60%_55%_at_80%_10%,#4a8dff2c,transparent_70%),radial-gradient(ellipse_50%_50%_at_5%_100%,#1fc0d020,transparent_70%),linear-gradient(#142a6344_1px,transparent_1px),linear-gradient(90deg,#142a6344_1px,transparent_1px)] bg-size-[auto,auto,40px_40px,40px_40px] focus-visible:-outline-offset-2 focus-visible:outline-amber">
       <slot />
     </main>
     <Footer />

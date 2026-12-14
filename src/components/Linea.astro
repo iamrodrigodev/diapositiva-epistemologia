@@ -5,11 +5,10 @@ const { hitos } = Astro.props as { hitos: { anio: string; texto: string; icono: 
 const motion = "motion-reduce:animate-none";
 ---
 
-<ol class="relative mt-[calc(var(--m)/2)] grid gap-x-4 [--m:clamp(2.75rem,7.5vh,4.25rem)]" style={`grid-template-columns:repeat(${hitos.length},minmax(0,1fr))`}>
-  <span class:list={["absolute inset-x-0 top-0 h-0.5 origin-left animate-draw bg-white/35", motion]} aria-hidden="true"></span>
+<ol class:list={["relative grid gap-4 [--m:clamp(2.75rem,7.5vh,4.25rem)] min-[900px]:mt-[calc(var(--m)/2)] min-[900px]:grid-cols-(--columnas) min-[900px]:before:absolute min-[900px]:before:inset-x-0 min-[900px]:before:top-0 min-[900px]:before:h-0.5 min-[900px]:before:origin-left min-[900px]:before:animate-draw min-[900px]:before:bg-white/35 motion-reduce:before:animate-none"]} style={`--columnas:repeat(${hitos.length},minmax(0,1fr))`}>
   {hitos.map(({ anio, texto, icono: Icono, foto, alt }, i) => (
-    <li class="relative pt-[calc(var(--m)/2+0.75rem)]">
-      <span class:list={["absolute top-[calc(var(--m)/-2)] left-0 grid size-(--m) animate-pop place-items-center overflow-hidden rounded-full bg-field text-amber ring-2 ring-amber", motion]} style={`animation-delay:${300 + i * 120}ms`}>
+    <li class="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 min-[900px]:block min-[900px]:pt-[calc(var(--m)/2+0.75rem)]">
+      <span class:list={["grid size-(--m) animate-pop place-items-center overflow-hidden rounded-full bg-field text-amber ring-2 ring-amber min-[900px]:absolute min-[900px]:top-[calc(var(--m)/-2)] min-[900px]:left-0", motion]} style={`animation-delay:${300 + i * 120}ms`}>
         {foto ? <img src={foto} alt={alt} width="320" height="320" class:list={["size-full object-cover", !foto.endsWith(".svg") && "grayscale"]} /> : <Icono class="size-[45%]" aria-hidden="true" />}
       </span>
       <div class:list={["animate-rise", motion]} style={`animation-delay:${380 + i * 120}ms`}>

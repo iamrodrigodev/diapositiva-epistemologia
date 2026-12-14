@@ -7,14 +7,14 @@
 ## Reglas
 
 1. **16 diapositivas: portada e índice, que son rápidas, y 14 de contenido.** Rodrigo 1–6, Adriana 7–11, Alisson 12–16; unos 5 minutos cada uno.
-2. **Tramos seguidos, según la carrera de cada uno.** Rodrigo (Ingeniería de Software) abre con el origen técnico; Adriana (Administración) sigue con el problema, la tecnología en las organizaciones y el aprendizaje; Alisson (Derecho) cierra con responsabilidad, regulación y propuestas. Un solo pase entre cada uno.
+2. **Tres tramos seguidos.** Rodrigo abre con el origen y el funcionamiento de la IA. Adriana explica con ejemplos cómo ayuda a decidir y a aprender. Alisson cierra con la responsabilidad, la regulación y las propuestas del grupo. Un solo pase entre cada tramo.
 3. **Cada dato tiene un solo dueño.** Si otro lo necesita, lo nombra en una frase y no lo vuelve a explicar.
 4. **Cada diapositiva dice lo que dice la monografía** (datos, cifras, nombres), con un ejemplo del propio PDF cuando ayuda a entender. Sin fórmulas repetidas.
 5. **Una frase puente** al final de cada tramo.
 
 ## Diapositivas
 
-### Tramo 1: Rodrigo, Ingeniería de Software (de dónde viene la IA y cómo funciona)
+### Tramo 1 · Rodrigo: de dónde viene la IA y cómo funciona
 
 | # | Diapositiva | Sección del PDF | Contenido |
 |---|---|---|---|
@@ -25,21 +25,25 @@
 | 5 | Ciencias y cambio de enfoque | 2.3 y 2.4 | Ciencias que le dieron origen. De reglas escritas a aprendizaje automático |
 | 6 | IA generativa | 2.5 | Transformer (2017) y el acceso masivo de 2022. Cambió el acceso, no la disciplina |
 
-**Pase:** "Ya vimos de dónde viene y cómo funciona. Adriana explica qué problema resuelve en una organización y qué puede y qué no puede afirmar."
+**Para explicar:** Usa el ejemplo de la tienda para distinguir una regla programada de una predicción aprendida de los datos. Al llegar al Transformer, explica en una frase cómo el contexto de una palabra depende de las demás.
 
-### Tramo 2: Adriana, Administración (qué resuelve, cómo evaluarla y qué hace con el aprendizaje)
+**Pase:** «Ya vimos cómo aprende patrones. Adriana va a mostrar qué nos permite hacer esa capacidad en una organización y en el aula».
+
+### Tramo 2 · Adriana: cómo ayuda a decidir y a aprender
 
 | # | Diapositiva | Sección del PDF | Contenido |
 |---|---|---|---|
 | 7 | Problema, necesidad y usos | 3.1 a 3.3 | Procesar volúmenes enormes de datos y tener información manejable para decidir. Salud, finanzas, educación, comercio, comunicaciones |
 | 8 | La IA como tecnología | 4.1 y 4.2 | Blanda y dura. Seis características: datos, probabilística, poco transparente, adaptable, infraestructura, escala |
 | 9 | Funciones de la ciencia y reconocimiento facial | 4.3 | Describir, explicar, predecir, controlar. El reconocimiento facial como caso: falsos positivos y negativos |
-| 10 | El experimento de aprendizaje | 5.1, Figuras 2 y 3 | Bastani et al. (2025): +48 % y +127 % durante la práctica, −17 % sin ayuda |
+| 10 | El experimento de aprendizaje | 5.1, Figuras 2 y 3 | Bastani et al. (2025): +48 % y +127 % durante la práctica. Sin ayuda, el asistente general quedó 17 % por debajo del grupo base y el tutor guiado quedó sin diferencia importante |
 | 11 | Dependencia y autonomía | 5.2 | La autonomía intelectual como algo observable. Qué tipo de ayuda se pide |
 
-**Pase:** "El efecto depende del diseño y de quién conserva la capacidad de comprobar. Alisson muestra quién responde por los errores y qué regulación hace falta."
+**Para explicar:** Parte de los dos clientes que escriben «todavía no llega». En el aula, usa la diferencia entre recibir una respuesta y recibir una pista para explicar qué aporta el tutor guiado.
 
-### Tramo 3: Alisson, Derecho (quién responde y qué regular)
+**Pase:** «Una buena herramienta deja a la persona en condiciones de comprobar el resultado. Alisson va a explicar cómo proteger esa capacidad cuando la decisión afecta a alguien más».
+
+### Tramo 3 · Alisson: quién responde y cómo proteger a las personas
 
 | # | Diapositiva | Sección del PDF | Contenido |
 |---|---|---|---|
@@ -49,11 +53,7 @@
 | 15 | Cinco propuestas | 6.3 | Las cinco propuestas de regulación, resumidas |
 | 16 | Conclusiones y cierre | Conclusiones, Referencias | Respuesta a la pregunta central. Las seis referencias en pie de página |
 
-## Por qué esta asignación
-
-- **Rodrigo (Software):** la línea de tiempo, las ciencias de origen, reglas frente a datos y el Transformer son contenido técnico.
-- **Adriana (Administración):** el problema técnico frente a la necesidad de decidir, cómo una institución evalúa la tecnología (equipo y pautas), la biblioteca que compra ejemplares y el efecto en el aprendizaje son decisiones de gestión.
-- **Alisson (Derecho):** la responsabilidad de quien firma, la selección de personal como riesgo alto, los marcos legales, las propuestas normativas y el vacío del reglamento son contenido jurídico.
+**Para explicar:** Parte del caso de una persona descartada en una selección de personal. Usa ese ejemplo para mostrar cómo funcionaría la primera propuesta: pedirle a alguien con capacidad de cambiar la decisión que revise el caso.
 
 ## Dueño de cada dato
 

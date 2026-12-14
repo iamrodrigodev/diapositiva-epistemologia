@@ -7,12 +7,12 @@ import { chip, kicker, rise } from "../ui";
 const ico = "size-5 text-amber";
 ---
 
-  <section data-slide data-bloque="Portada" hidden class="mx-auto grid h-full w-full max-w-360 content-center gap-y-[clamp(1rem,4vh,3rem)] px-[clamp(1rem,4vw,4rem)] py-[clamp(0.75rem,2.5vh,2rem)]">
-    <div class="relative flex h-[clamp(16rem,50vh,34rem)] items-center">
+  <section data-slide data-bloque="Portada" class="mx-auto grid min-h-full w-full max-w-360 content-center gap-y-[clamp(1rem,4vh,3rem)] px-[clamp(1rem,4vw,4rem)] py-[clamp(0.75rem,2.5vh,2rem)]">
+    <div class="relative flex items-center min-[900px]:min-h-[clamp(16rem,50vh,34rem)]">
       <Background />
       <div class="relative max-w-[56%] max-[900px]:max-w-full">
-        <h1 class:list={[rise, "whitespace-nowrap font-display text-title leading-[0.98] font-extrabold tracking-[-0.045em] text-balance"]} style="--i:1">
-          La inteligencia <span class="ia-word relative inline-block whitespace-nowrap" data-text="artificial" aria-label="artificial"><span class="ia-text text-amber [text-shadow:0_0_22px_#ffc94d66]" aria-hidden="true">artificial</span></span>
+        <h1 class:list={[rise, "font-display text-title leading-[0.98] font-extrabold tracking-[-0.045em] text-balance min-[1150px]:whitespace-nowrap"]} style="--i:1">
+          La inteligencia <span class="sr-only">artificial</span><span class="inline-grid whitespace-nowrap after:invisible after:col-start-1 after:row-start-1 after:content-['generativa']" aria-hidden="true"><span class="ia-text col-start-1 row-start-1 text-amber [text-shadow:0_0_22px_#ffc94d66]">artificial</span></span>
         </h1>
         <p class:list={[rise, "mt-[clamp(0.6rem,2vh,1.25rem)] max-w-[30ch] font-display text-lead leading-[1.15] font-semibold tracking-[-0.02em] text-body text-balance"]} style="--i:2">
           Origen científico, transformación del conocimiento y regulación de su uso en el Perú

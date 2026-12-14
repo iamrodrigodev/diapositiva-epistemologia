@@ -8,7 +8,7 @@ const ciencias = [
   { nombre: "Matemáticas", aporte: "Teoría de la computación y probabilidad", icono: Sigma },
   { nombre: "Informática", aporte: "Ejecutar reglas en máquinas reales", icono: Cpu },
   { nombre: "Estadística", aporte: "Estimar relaciones y medir el error", icono: ChartLine },
-  { nombre: "Neurociencia", aporte: "Neuronas artificiales y aprendizaje", icono: Brain },
+  { nombre: "Neurociencia", aporte: "Junto con la psicología cognitiva, aportó modelos de aprendizaje", icono: Brain },
   { nombre: "Lingüística", aporte: "Tratar el lenguaje humano", icono: Languages },
   { nombre: "Filosofía", aporte: "Preguntar qué significa pensar", icono: BookOpen },
 ];
@@ -16,7 +16,7 @@ const ciencias = [
 
 <Slide bloque="Origen científico" icono={Lightbulb} seccion="2.3 y 2.4 Ciencias y aprendizaje automático" titulo="Siete ciencias y dos formas de construir IA" fuente="Monografía, apartados 2.3 y 2.4">
   <div class="grid gap-y-pila">
-    <ul class="grid grid-cols-7 gap-x-5">
+    <ul class="grid grid-cols-2 gap-x-5 gap-y-4 min-[550px]:grid-cols-4 min-[900px]:grid-cols-7">
       {ciencias.map(({ nombre, aporte, icono: Icono }) => (
         <li class="animate-rise [animation-delay:calc(150ms+sibling-index()*80ms)] motion-reduce:animate-none">
           <Icono class="size-7 text-amber" aria-hidden="true" />
@@ -26,14 +26,14 @@ const ciencias = [
       ))}
     </ul>
     <div class="grid gap-x-12 gap-y-4 border-t-2 border-white/20 pt-pila min-[900px]:grid-cols-2">
-      <div class="flex items-start gap-4">
+      <div class="flex flex-col items-start gap-4 min-[480px]:flex-row">
         <img src="/img/reglas.webp" width="720" height="389" alt="Diagrama de flujo con reglas junto a un estante de tienda" class="h-[clamp(4.5rem,12vh,7rem)] w-auto shrink-0" />
         <div>
           <h3 class={col}>Conocimiento escrito por personas</h3>
           <p class="mt-1 text-slide leading-snug text-body">Heredero de la lógica. Una tienda pide «cuando queden cinco unidades». Los sistemas expertos fallaban ante lo imprevisto.</p>
         </div>
       </div>
-      <div class="flex items-start gap-4">
+      <div class="flex flex-col items-start gap-4 min-[480px]:flex-row">
         <img src="/img/datos.webp" width="720" height="389" alt="Gráfico de puntos con línea de tendencia y margen de error junto a un estante" class="h-[clamp(4.5rem,12vh,7rem)] w-auto shrink-0" />
         <div>
           <h3 class={col}>Patrones aprendidos de datos</h3>

@@ -4,28 +4,31 @@ import { bar } from "../ui";
 import { bloques, total, expositor } from "../data/deck";
 let k = 0;
 const grupos = bloques.map((b) => ({ ...b, idx: Array.from({ length: b.n }, () => ++k) }));
-const btn = "grid size-9 touch-manipulation place-items-center rounded-md border border-line text-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-amber disabled:text-muted disabled:opacity-60 disabled:hover:bg-transparent";
+const btn = "grid size-9 shrink-0 touch-manipulation place-items-center rounded-md border border-line text-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-amber disabled:text-muted disabled:opacity-60 disabled:hover:bg-transparent";
 ---
 
-<footer class:list={[bar, "grid grid-cols-[1fr_auto_1fr] gap-4 border-t border-line tabular-nums"]}>
-  <span class="hidden items-center gap-4 text-muted min-[700px]:flex"><span class="flex items-center gap-1.5"><MapPin size={16} />Arequipa</span><span class="flex items-center gap-1.5"><CalendarDays size={16} /><time id="hoy">--/--/----</time></span></span>
-  <nav class="flex items-center gap-3 max-[700px]:col-span-2" aria-label="Navegación de diapositivas">
+<footer class:list={[bar, "grid h-auto grid-cols-1 justify-items-center gap-x-4 gap-y-1 border-t border-line py-2 tabular-nums min-[580px]:grid-cols-[minmax(0,1fr)_auto] min-[1200px]:grid-cols-[1fr_auto_1fr]"]}>
+  <span class="hidden items-center gap-4 justify-self-start text-muted min-[1200px]:flex"><span class="flex items-center gap-1.5"><MapPin size={16} />Arequipa</span><span class="flex items-center gap-1.5"><CalendarDays size={16} /><time id="hoy">--/--/----</time></span></span>
+  <nav class="flex min-w-0 max-w-full items-center gap-2 min-[1024px]:gap-3" aria-label="Navegación de diapositivas">
     <button class={btn} type="button" id="prev" aria-label="Diapositiva anterior" disabled><ChevronLeft size={18} /></button>
-    <ol class="flex items-center gap-2">
+    <ol class="hidden items-center gap-2 min-[1024px]:flex">
       {grupos.map((b) => (
         <li class="flex items-center" title={b.nombre}>
           {b.idx.map((i) => (
-            <button data-seg type="button" aria-label={`Ir a la diapositiva ${i}: ${b.nombre}`} class="group grid h-8 cursor-pointer touch-manipulation place-items-center px-0.5 focus-visible:outline-2 focus-visible:outline-amber disabled:cursor-not-allowed">
+            <button data-seg type="button" aria-label={`Ir a la diapositiva ${i}: ${b.nombre}`} class="group grid h-8 min-w-[24px] cursor-pointer touch-manipulation place-items-center px-0.5 focus-visible:outline-2 focus-visible:outline-amber disabled:cursor-not-allowed">
               <span class="block h-2.5 w-3.5 rounded-xs bg-(--c) opacity-70 ring-1 ring-white/40 transition-[height,opacity,box-shadow] duration-200 group-enabled:group-hover:h-4 group-enabled:group-hover:opacity-100 group-disabled:opacity-35 group-data-hecho:opacity-100 group-data-actual:h-5 group-data-actual:opacity-100 group-data-actual:ring-2 group-data-actual:ring-white" style={`--c:${expositor(i).color}`}></span>
             </button>
           ))}
         </li>
       ))}
     </ol>
-    <span id="cuenta" class="min-w-14 text-center font-semibold text-fg" aria-live="polite">01 / {String(total).padStart(2, "0")}</span>
+    <select id="diapositiva" aria-label="Ir a la diapositiva" class="h-9 min-w-0 max-w-64 rounded-md border border-line bg-bar px-2 text-fg focus-visible:outline-2 focus-visible:outline-amber min-[1024px]:hidden">
+      {grupos.map((b) => b.idx.map((i) => <option value={i}>{i}. {b.nombre}</option>))}
+    </select>
+    <span class="min-w-14 text-center font-semibold text-fg max-[1024px]:sr-only" aria-live="polite" aria-atomic="true"><span id="cuenta">01 / {String(total).padStart(2, "0")}</span><span id="bloque-anunciado" class="sr-only">, Portada</span></span>
     <button class={btn} type="button" id="next" aria-label="Diapositiva siguiente" disabled><ChevronRight size={18} /></button>
   </nav>
-  <span class="flex items-center justify-self-end gap-4 whitespace-nowrap">
+  <span class="flex items-center gap-4 whitespace-nowrap min-[580px]:justify-self-end">
     <span id="timer" hidden class="items-center gap-1.5 text-amber" title="Tiempo de exposición"><Timer size={16} /><span id="timer-text">00:00</span></span>
     <span class="flex items-center gap-1.5"><Clock size={16} /><time id="clock">--:--</time></span>
   </span>

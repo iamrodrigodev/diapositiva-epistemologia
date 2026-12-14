@@ -23,13 +23,13 @@ const font = "Hanken Grotesk Variable, sans-serif";
         <circle class:list={["dot origin-center transition duration-200 transform-fill group-hover/n:scale-[1.6] group-hover/n:fill-sky group-focus-visible/n:scale-[1.6] group-focus-visible/n:fill-sky group-[.on]/n:scale-[1.3] group-[.on]/n:fill-sky", dotCls(k)]} cx={p.x} cy={p.y} r="14" fill="#f8faff" />
       </g>
     ))}
-    <g id="out" class="n cursor-pointer outline-none" data-id="out" role="button" tabindex="0" aria-label="Verificar la respuesta">
+    <g id="out" class="n group cursor-pointer outline-none" role="button" tabindex="0" aria-label="Verificar respuesta" aria-pressed="false">
       <circle cx={out.x} cy={out.y} r="120" stroke="#ffc94d" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 10" />
-      <circle id="out-halo" cx={out.x} cy={out.y} r="80" fill="#ffc94d" fill-opacity="0.12" />
+      <circle id="out-halo" cx={out.x} cy={out.y} r="80" fill="#ffc94d" fill-opacity="0.12" class="group-focus-visible:stroke-fg group-focus-visible:stroke-[5]" />
       <circle id="out-pulse" class="origin-center animate-radiate transform-fill motion-reduce:animate-none" cx={out.x} cy={out.y} r="30" stroke="#ffc94d" stroke-width="3" />
       <circle id="out-dot" cx={out.x} cy={out.y} r="32" fill="#ffc94d" />
-      <text id="out-mark" x={out.x} y={out.y + 14} text-anchor="middle" font-size="40" font-weight="800" fill="#142a63" font-family="Bricolage Grotesque Variable, sans-serif">?</text>
-      <text id="out-label" x={out.x} y={out.y + 165} text-anchor="middle" font-size="30" font-weight="700" fill="#ffc94d" font-family={font}>¿justificada?</text>
+      <text id="out-mark" x={out.x} y={out.y + 14} aria-hidden="true" text-anchor="middle" font-size="40" font-weight="800" fill="#142a63" font-family="Bricolage Grotesque Variable, sans-serif">?</text>
+      <text id="out-label" x={out.x} y={out.y + 165} text-anchor="middle" font-size="26" font-weight="700" fill="#ffc94d" font-family={font}>Verificar respuesta</text>
     </g>
     <text x="880" y="60" text-anchor="middle" font-size="24" font-weight="700" letter-spacing="3" fill="#dbe5ff" font-family={font}>RESPUESTA</text>
   </svg>
