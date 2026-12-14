@@ -17,7 +17,6 @@ function ir(i: number) {
   if (location.hash !== hash) history.replaceState(null, "", hash);
   if (i === actual) return;
   const foco = document.activeElement;
-  const focoEnDiapositiva = slides[actual]?.contains(foco);
   actual = i;
   slides.forEach((s, k) => (s.hidden = k !== i));
   const bloque = slides[i].dataset.bloque!;
@@ -34,7 +33,6 @@ function ir(i: number) {
   prev.disabled = i === 0;
   next.disabled = i === slides.length - 1;
   contenido.scrollTop = 0;
-  if (focoEnDiapositiva) contenido.focus({ preventScroll: true });
   if (foco === prev && prev.disabled) next.focus();
   if (foco === next && next.disabled) prev.focus();
   // El cronómetro corre desde que se sale de la portada; volver a ella lo reinicia.
@@ -46,13 +44,8 @@ segs.forEach((s, k) => (s.onclick = () => ir(k)));
 selector.onchange = () => ir(Number(selector.value) - 1);
 
 const desdeHash = () => {
-  if (location.hash === "#contenido" && actual >= 0) return;
   const destino = Number(location.hash.slice(1));
   ir(Number.isSafeInteger(destino) ? destino - 1 : 0);
-};
-document.querySelector<HTMLAnchorElement>('a[href="#contenido"]')!.onclick = (e) => {
-  e.preventDefault();
-  contenido.focus();
 };
 prev.onclick = () => ir(actual - 1);
 next.onclick = () => ir(actual + 1);

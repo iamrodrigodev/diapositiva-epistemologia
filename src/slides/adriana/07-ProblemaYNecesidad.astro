@@ -1,40 +1,30 @@
 ---
-import { Cpu, GraduationCap, HeartPulse, Landmark, MessagesSquare, ShoppingCart, Target, UserCheck } from "@lucide/astro";
+import { Target } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import { col, ico } from "../../ui";
-
-const ambitos = [
-  { nombre: "Salud", uso: "Leer imágenes médicas y priorizar pacientes", icono: HeartPulse },
-  { nombre: "Finanzas", uso: "Detectar fraudes y evaluar el riesgo de crédito", icono: Landmark },
-  { nombre: "Educación", uso: "Tutorías y retroalimentación inmediata", icono: GraduationCap },
-  { nombre: "Comercio", uso: "Recomendar productos y pronosticar la demanda", icono: ShoppingCart },
-  { nombre: "Comunicaciones", uso: "Transcribir, traducir y generar borradores", icono: MessagesSquare },
+import Ejemplo from "../../components/Ejemplo.astro";
+const usos = [
+  ["Salud", "Leer imágenes médicas"],
+  ["Finanzas", "Detectar fraudes"],
+  ["Educación", "Dar pistas"],
+  ["Comercio", "Estimar la demanda"],
+  ["Comunicación", "Transcribir audios"],
 ];
 ---
-
-<Slide bloque="Problema y necesidad" icono={Target} seccion="3.1 a 3.3 Problema y necesidad" titulo="Dos clientes escriben «Todavía no llega»" fuente="Monografía, apartados 3.1 a 3.3" imagen={{ src: "/img/necesidad.webp", alt: "Dos mensajes iguales que deben ir a mostradores distintos" }}>
+<Slide bloque="Problema y necesidad" icono={Target} seccion="3.1 a 3.3 · Problema y necesidad" titulo="Dos clientes escriben «Todavía no llega»" fuente="Monografía, apartados 3.1 a 3.3">
   <div class="grid gap-y-pila">
-    <div class="grid gap-x-12 gap-y-4 min-[780px]:grid-cols-2">
-      <div>
-        <h3 class={col}><Cpu class={ico} />Clasificar los mensajes</h3>
-        <p class="mt-2 text-slide leading-snug text-body">La IA puede ordenar cientos de reclamos a la vez. A estos dos les asigna la misma etiqueta de <strong class="text-fg">demora</strong>.</p>
-      </div>
-      <div>
-        <h3 class={col}><UserCheck class={ico} />Resolver cada caso</h3>
-        <p class="mt-2 text-slide leading-snug text-body">Uno espera un <strong class="text-fg">pedido</strong> y otro un <strong class="text-fg">reintegro</strong>. Para enviarlos al equipo correcto, hay que saber qué espera cada uno.</p>
-      </div>
+    <p class="text-slide text-body">La IA agrupa ambos reclamos como <strong class="text-amber">demora</strong>. ¿Qué espera cada cliente?</p>
+    <div class="grid gap-6 min-[780px]:grid-cols-2">
+      <Ejemplo imagen="envio" titulo="Espera su pedido">El equipo de envíos comprueba dónde está el paquete.</Ejemplo>
+      <Ejemplo imagen="reintegro" titulo="Espera su dinero" segundo>El equipo de pagos revisa si se hizo el reintegro.</Ejemplo>
     </div>
-    <div class="border-t-2 border-white/20 pt-pila">
-      <ul class="grid gap-x-6 gap-y-4 min-[420px]:grid-cols-2 min-[780px]:grid-cols-5 min-[780px]:max-[900px]:gap-x-2">
-        {ambitos.map(({ nombre, uso, icono: Icono }) => (
-          <li class="animate-rise [animation-delay:calc(250ms+sibling-index()*80ms)] motion-reduce:animate-none">
-            <Icono class="size-7 text-amber" aria-hidden="true" />
-            <p class="mt-2 font-display text-slide font-extrabold text-amber">{nombre}</p>
-            <p class="mt-1 text-meta leading-snug text-body">{uso}</p>
-          </li>
-        ))}
-      </ul>
-      <p class="mt-3 text-slide leading-snug text-body">En cada caso, <strong class="text-fg">¿quién comprueba el resultado</strong> antes de tomar una decisión?</p>
-    </div>
+    <p class="revelar font-display text-lead font-bold" style="--demora:1400ms">La IA ordena los mensajes. El contexto permite decidir quién debe atenderlos.</p>
+    <ul class="grid grid-cols-2 gap-3 border-t border-line pt-4 min-[780px]:grid-cols-5">
+      {usos.map(([sector, uso], i) => (
+        <li class="revelar" style={`--demora:${1600 + i * 100}ms`}>
+          <h3 class="font-bold text-sky">{sector}</h3>
+          <p class="text-[.97rem] text-body">{uso}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </Slide>

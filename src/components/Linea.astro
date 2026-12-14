@@ -1,19 +1,17 @@
 ---
-// Línea de tiempo horizontal: la línea se dibuja de izquierda a derecha y cada hito aparece en orden.
-// Cada hito lleva un círculo sobre la línea con su icono o, si tiene, una foto.
-const { hitos } = Astro.props as { hitos: { anio: string; texto: string; icono: any; foto?: string; alt?: string }[] };
-const motion = "motion-reduce:animate-none";
+interface Props {
+  hitos: { anio: string; texto: string; foto: string; alt: string }[];
+}
+const { hitos } = Astro.props;
 ---
-
-<ol class:list={["relative grid gap-4 min-[780px]:max-[900px]:gap-2 [--m:clamp(2.75rem,7.5vh,4.25rem)] min-[780px]:mt-[calc(var(--m)/2)] min-[780px]:grid-cols-(--columnas) min-[780px]:before:absolute min-[780px]:before:inset-x-0 min-[780px]:before:top-0 min-[780px]:before:h-0.5 min-[780px]:before:origin-left min-[780px]:before:animate-draw min-[780px]:before:bg-white/35 motion-reduce:before:animate-none"]} style={`--columnas:repeat(${hitos.length},minmax(0,1fr))`}>
-  {hitos.map(({ anio, texto, icono: Icono, foto, alt }, i) => (
-    <li class="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 min-[780px]:block min-[780px]:pt-[calc(var(--m)/2+0.75rem)]">
-      <span class:list={["grid size-(--m) animate-pop place-items-center overflow-hidden rounded-full bg-field text-amber ring-2 ring-amber min-[780px]:absolute min-[780px]:top-[calc(var(--m)/-2)] min-[780px]:left-0", motion]} style={`animation-delay:${300 + i * 120}ms`}>
-        {foto ? <img src={foto} alt={alt} width="320" height="320" class:list={["size-full object-cover", !foto.endsWith(".svg") && "grayscale"]} /> : <Icono class="size-[45%]" aria-hidden="true" />}
-      </span>
-      <div class:list={["animate-rise", motion]} style={`animation-delay:${380 + i * 120}ms`}>
+<ol class="grid gap-4 min-[780px]:grid-cols-7 min-[780px]:gap-2 min-[1050px]:gap-4">
+  {hitos.map(({ anio, texto, foto, alt }, i) => (
+    <li class="revelar grid grid-cols-[5rem_1fr] items-center gap-4 min-[780px]:block" style={`--demora:${180+i*180}ms`}>
+      <img src={foto} alt={alt} class:list={["acercar aspect-square w-full rounded-xl object-cover ring-1 ring-white/20 min-[780px]:h-[17vh]", foto.endsWith(".svg") && "bg-[#052242] object-contain p-3"]} />
+      <div class="relative min-[780px]:mt-3 min-[780px]:border-t-2 min-[780px]:border-sky/60 min-[780px]:pt-2">
+        <span class="absolute -top-1.5 left-0 hidden size-2.5 rounded-full bg-amber min-[780px]:block"></span>
         <p class="font-display text-lead font-extrabold tracking-tight text-amber">{anio}</p>
-        <p class="mt-1 text-slide leading-snug text-body">{texto}</p>
+        <p class="mt-1 text-[1.04rem] leading-tight text-body">{texto}</p>
       </div>
     </li>
   ))}

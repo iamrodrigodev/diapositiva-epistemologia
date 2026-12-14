@@ -1,27 +1,25 @@
 ---
-import { Briefcase, MessageSquareWarning } from "@lucide/astro";
+import { Briefcase } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import Fila from "../../components/Fila.astro";
-import { col, ico } from "../../ui";
+const casos = [
+  { tarea: "Seleccionar personal", imagen: "seleccion-azul", riesgo: "Al filtrar currículums, la IA puede repetir sesgos de contrataciones anteriores.", revision: "Revisar por qué se descartó a cada postulante." },
+  { tarea: "Publicar una entrevista", imagen: "entrevista", riesgo: "Al transcribir el audio, la IA puede atribuir una frase a otra persona.", revision: "Escuchar la grabación y comprobar quién habló." },
+];
 ---
-
-<Slide bloque="Transformación del conocimiento" icono={Briefcase} seccion="5.3 y 5.4 Trabajo y comunicación" titulo="La IA cambia tareas; la responsabilidad no cambia de dueño" fuente="Monografía, apartados 5.3 y 5.4; D.S. N.º 115-2025-PCM, art. 24.1" imagen={{ src: "/img/seleccion.webp", alt: "Currículums distintos entran a un embudo y solo salen perfiles iguales" }}>
-  <div class="grid gap-x-12 gap-y-6 min-[900px]:grid-cols-2">
-    <div>
-      <h3 class={col}><Briefcase class={ico} />El trabajo</h3>
-      <p class="mt-2 text-slide leading-snug text-body">En Arequipa, un negocio recibe pedidos estandarizados y otro explica productos hechos a medida. Ambos tienen vendedores, pero en el primero mucho más trabajo se vuelve <strong class="text-fg">respuestas repetibles</strong>.</p>
-      <dl class="mt-3">
-        <Fila etiqueta="Selección" ancho="7rem">Un sistema que aprende de contrataciones pasadas repite sus preferencias. El problema está en los datos, no en el cálculo.</Fila>
-        <Fila etiqueta="Reglamento" ancho="7rem">Seleccionar, evaluar, contratar o cesar trabajadores es de riesgo alto.</Fila>
-      </dl>
-    </div>
-    <div>
-      <h3 class={col}><MessageSquareWarning class={ico} />La comunicación</h3>
-      <p class="mt-2 text-slide leading-snug text-body">Un asistente puede inventar una cita, una fecha o una referencia con el mismo tono seguro de un dato correcto. <strong class="text-fg">La fluidez no prueba nada.</strong></p>
-      <dl class="mt-3">
-        <Fila etiqueta="Quien firma" ancho="8rem">responde por lo que publica. Una empresa no puede culpar a su asistente virtual.</Fila>
-        <Fila etiqueta="Redacción" ancho="8rem">Si un modelo transcribe una entrevista, alguien vuelve a escucharla y comprueba el contexto antes de publicar.</Fila>
-      </dl>
-    </div>
+<Slide bloque="Transformación del conocimiento" icono={Briefcase} seccion="5.3 y 5.4 · Trabajo y comunicación" titulo="¿Quién revisa lo que hace la IA?" fuente="Monografía, apartados 5.3 y 5.4 · D.S. N.º 115-2025-PCM, art. 24.1">
+  <div class="grid gap-6 min-[780px]:grid-cols-2">
+    {casos.map(({ tarea, imagen, riesgo, revision }, i) => (
+      <div class="revelar" style={`--demora:${200 + i * 850}ms`}>
+        <div class="flex items-center gap-4">
+          <img class="acercar size-[clamp(5rem,20vh,10rem)] rounded-xl ring-1 ring-white/20 max-[500px]:size-20" src={`/img/${imagen}.webp`} alt="" />
+          <div>
+            <h3 class="font-display text-lead leading-tight font-extrabold text-amber">{tarea}</h3>
+            <p class="mt-2 text-slide leading-snug text-body">{riesgo}</p>
+          </div>
+        </div>
+        <p class="revelar mt-4 border-l-4 border-sky pl-4 text-slide leading-snug font-semibold" style={`--demora:${620 + i * 850}ms`}>{revision}</p>
+      </div>
+    ))}
   </div>
+  <p class="revelar mt-pila border-t border-line pt-4 font-display text-[1.4rem] font-bold text-balance" style="--demora:2050ms">La responsabilidad sigue en manos de quien decide o publica.</p>
 </Slide>

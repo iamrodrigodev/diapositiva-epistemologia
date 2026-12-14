@@ -1,28 +1,36 @@
 ---
-import { MessagesSquare, Sparkles } from "@lucide/astro";
+import { MessagesSquare } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import Fila from "../../components/Fila.astro";
-import { col, ico } from "../../ui";
+const mensajes = [
+  { usuario: true, texto: "Un cliente me escribe «queda poco». ¿Qué quiere decir?" },
+  { usuario: false, texto: "Puede quedar poco producto o poco tiempo para hacer el pedido. ¿Qué dijo antes?" },
+  { usuario: true, texto: "Preguntó a qué hora cerraban los pedidos." },
+  { usuario: false, texto: "Entonces probablemente habla del tiempo. Puedes preguntarle si quiere confirmar la hora límite." },
+];
 ---
-
-<Slide bloque="Origen científico" icono={Sparkles} seccion="2.5 La IA generativa" titulo="¿Cómo usa el modelo el contexto de una palabra?" fuente="Monografía, apartados 2.3 a 2.5">
-  <div class="grid items-center gap-x-12 gap-y-4 min-[900px]:grid-cols-[minmax(0,0.8fr)_1fr]">
-    <img src="/img/generativa.webp" width="960" height="720" alt="Una persona conversa con un asistente de IA en una pantalla" class="max-h-[min(22rem,46vh)] w-full animate-rise rounded-2xl object-contain ring-1 ring-white/25 [animation-delay:300ms] max-[900px]:hidden motion-reduce:animate-none" />
-    <div class="flex flex-col gap-6">
-    <div>
-      <h3 class={col}><Sparkles class={ico} />El mecanismo de atención</h3>
-      <dl class="mt-2">
-        <Fila etiqueta="2017" ancho="4.5rem">El Transformer pondera la relación de cada palabra con las demás para representar su contexto.</Fila>
-        <Fila etiqueta="Ejemplo" ancho="4.5rem">«Queda poco» puede referirse a las <strong class="text-amber">existencias</strong> o al <strong class="text-sky">tiempo</strong> para pedir. ¿Qué dato falta?</Fila>
-      </dl>
-    </div>
-    <div>
-      <h3 class={col}><MessagesSquare class={ico} />El acceso al público</h3>
-      <dl class="mt-2">
-        <Fila etiqueta="2022" ancho="4.5rem">ChatGPT popularizó el diálogo con la IA. Ahora podemos pedir ejemplos y aclaraciones.</Fila>
-        <Fila etiqueta="Acceso" ancho="4.5rem">En el Perú, la conexión, el equipo, el idioma y el precio condicionan el acceso.</Fila>
-      </dl>
-    </div>
+<Slide bloque="Origen científico" icono={MessagesSquare} seccion="2.5 · IA generativa" titulo="En 2022, ChatGPT popularizó el diálogo con la IA" fuente="Monografía, apartados 2.3 a 2.5 · Conversación ilustrativa basada en «queda poco»">
+  <div class="grid items-center gap-6 min-[780px]:grid-cols-[1.6fr_1fr] min-[1024px]:gap-10">
+    <figure class="overflow-hidden rounded-2xl bg-[#091e49] shadow-lg ring-1 ring-white/20">
+      <figcaption class="flex items-center gap-3 border-b border-line px-5 py-2 font-display text-slide font-bold">
+        <img src="/img/chatgpt.svg" alt="" class="size-7 rounded-full bg-white" />ChatGPT
+      </figcaption>
+      <ol class="grid gap-2 p-4">
+        {mensajes.map(({usuario, texto}, i) => (
+          <li style={`--demora:${260+i*1050}ms;--desde:${usuario ? 1 : -1}rem`} class:list={["revelar max-w-[87%] rounded-2xl px-4 py-2 text-[1.03rem] leading-snug", usuario ? "justify-self-end rounded-br-sm bg-[#325bb6] text-fg" : "justify-self-start rounded-bl-sm bg-[#e5efff] text-bar"]}>
+            <span class="sr-only">{usuario ? "Tú" : "ChatGPT"}: </span>{texto}
+          </li>
+        ))}
+      </ol>
+    </figure>
+    <div class="grid gap-5">
+      <div class="revelar" style="--demora:350ms">
+        <h3 class="font-display text-lead font-extrabold text-amber">¿Qué aporta el contexto?</h3>
+        <p class="mt-2 text-slide leading-snug text-body">Desde 2017, el Transformer usa la atención para relacionar las palabras de una secuencia.</p>
+      </div>
+      <div class="revelar border-t border-line pt-4" style="--demora:3500ms">
+        <h3 class="font-display text-lead font-extrabold text-sky">Una pista cambia la respuesta</h3>
+        <p class="mt-2 text-slide leading-snug text-body">«A qué hora» apunta al tiempo. Para confirmar la interpretación, aún hay que preguntarle al cliente.</p>
+      </div>
     </div>
   </div>
 </Slide>

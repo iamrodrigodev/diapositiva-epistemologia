@@ -1,34 +1,27 @@
 ---
-import { Flag, ListOrdered } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import { bloques, inicios, expositor } from "../../data/deck";
-
-// Un renglón por capítulo, con sus diapositivas y quién lo expone; cada renglón lleva a su primera diapositiva.
-const capitulos = bloques
-  .map((b, k) => ({ ...b, desde: inicios[k], hasta: inicios[k] + b.n - 1 }))
-  .filter((b) => b.cap !== undefined)
-  .map((b) => ({
-    ...b,
-    quienes: [...new Map(Array.from({ length: b.n }, (_, j) => expositor(b.desde + j)).map((e) => [e.nombre, e])).values()],
-  }));
+import { expositores } from "../../data/deck";
+const tramos = [
+  { imagen: "neurona", pregunta: "¿Cómo produce respuestas la IA?", temas: ["El problema de confiar en una respuesta", "Origen científico y aprendizaje automático", "El contexto en una conversación"] },
+  { imagen: "estudio", pregunta: "¿Cómo comprobamos lo que aprendemos?", temas: ["De los datos a las decisiones", "Tecnología y funciones de la ciencia", "Aprendizaje y autonomía"] },
+  { imagen: "justicia", pregunta: "¿Quién responde por una decisión?", temas: ["Trabajo, comunicación y cultura", "Regulación en el Perú y la Unión Europea", "Cinco propuestas y conclusiones"] },
+];
 ---
-
-<Slide bloque="Índice" icono={ListOrdered} seccion="Índice por capítulo" titulo="Cinco objetivos para estudiar la IA" fuente="Monografía, índice y apartado 1.4">
-  <ol class="grid gap-y-[clamp(0.15rem,0.8vh,0.5rem)]">
-    {capitulos.map((c) => (
-      <li class="animate-rise [animation-delay:calc(150ms+sibling-index()*70ms)] motion-reduce:animate-none">
-        <a href={`#${c.desde}`} class="grid grid-cols-[1.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 rounded-lg border-t border-white/20 px-3 py-[clamp(0.3rem,1.1vh,0.7rem)] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber min-[740px]:grid-cols-[2rem_minmax(0,1fr)_6rem_12rem] min-[740px]:gap-x-3">
-          <span class="font-display text-lead font-extrabold text-amber">{c.cap || <Flag class="size-6" aria-label="Sin número" />}</span>
-          <span class="font-display text-slide leading-tight font-bold text-fg">{c.titulo ?? c.nombre}</span>
-          <span class="col-start-2 text-meta text-muted tabular-nums min-[740px]:col-start-auto">{c.n === 1 ? `Diap. ${c.desde}` : `Diap. ${c.desde}–${c.hasta}`}</span>
-          <span class="col-start-2 flex flex-wrap gap-x-4 gap-y-1 min-[740px]:col-start-auto min-[740px]:justify-end">
-            {c.quienes.map((e) => (
-              <span class="flex items-center gap-2 text-slide text-body">
-                <span class="size-3 rounded-xs ring-1 ring-white/40" style={`background:${e.color}`} aria-hidden="true"></span>{e.nombre}
-              </span>
-            ))}
-          </span>
-        </a>
+<Slide bloque="Índice" titulo="Tres preguntas sobre la inteligencia artificial" seccion="Recorrido de la exposición" fuente="Monografía, índice y objetivos específicos · Apartado 1.4">
+  <ol class="grid gap-5 min-[740px]:grid-cols-3">
+    {tramos.map(({ imagen, pregunta, temas }, i) => (
+      <li class="revelar" style={`--demora:${200+i*220}ms;--tono:${expositores[i].color}`}>
+        <div class="relative isolate flex h-[clamp(7rem,19vh,12rem)] items-end overflow-hidden rounded-xl bg-[#03152f] p-4">
+          <img class="acercar absolute inset-y-0 right-0 -z-20 h-full w-3/5 object-cover" src={`/img/${imagen}.webp`} alt="" />
+          <div class="absolute inset-0 -z-10 bg-linear-to-r from-[#03152f] via-[#03152f]/80 to-transparent"></div>
+          <p class="font-display text-lead font-extrabold text-(--tono)">{expositores[i].nombre}
+            <span class="block font-sans text-meta font-medium text-body">Diap. {i ? expositores[i-1].hasta+1 : 1}–{expositores[i].hasta}</span>
+          </p>
+        </div>
+        <h3 class="mt-4 font-display text-[1.32rem] leading-tight font-extrabold text-balance">{pregunta}</h3>
+        <ul class="mt-3 grid gap-2 border-l-2 border-(--tono) pl-4 text-[1.02rem] leading-snug text-body">
+          {temas.map((tema) => <li>{tema}</li>)}
+        </ul>
       </li>
     ))}
   </ol>

@@ -1,34 +1,36 @@
 ---
-import { Cpu, Database, Dices, EyeOff, Server, Shapes, Users } from "@lucide/astro";
+import { Cpu, ChevronRight } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import Fila from "../../components/Fila.astro";
-
+const proceso = [
+  ["programa", "Tecnología blanda", "El modelo y las pautas indican cuándo dar una pista."],
+  ["servidores", "Tecnología dura", "Los procesadores ejecutan los cálculos."],
+  ["pista", "La pista del tutor", "«¿Qué operación usarías primero?»"],
+];
 const rasgos = [
-  { nombre: "Depende de los datos", texto: "Importa qué casos representan los ejemplos.", icono: Database },
-  { nombre: "Es probabilística", texto: "Una respuesta probable puede ser errónea.", icono: Dices },
-  { nombre: "Es poco transparente", texto: "A veces cuesta entender cómo llegó al resultado.", icono: EyeOff },
-  { nombre: "Es adaptable", texto: "Con nuevos datos puede aprender otra tarea.", icono: Shapes },
-  { nombre: "Exige infraestructura", texto: "Los modelos grandes requieren equipos y energía.", icono: Server },
-  { nombre: "Actúa a escala", texto: "Un error puede repetirse millones de veces.", icono: Users },
+  ["Datos", "Depende de los ejemplos de entrenamiento."],
+  ["Probabilidad", "Puede equivocarse."],
+  ["Transparencia", "Cuesta explicar cada respuesta."],
+  ["Adaptación", "Aprende otras tareas."],
+  ["Infraestructura", "Necesita equipos y energía."],
+  ["Escala", "Llega a miles de alumnos."],
 ];
 ---
-
-<Slide bloque="La IA como tecnología" icono={Cpu} seccion="4.1 y 4.2 La IA como tecnología" titulo="Es tecnología blanda y dura a la vez" fuente="Monografía, apartados 4.1 y 4.2; Bunge (s. f.); Guevara Cely y Castellanos (2000); Russell y Norvig (2021)" imagen={{ src: "/img/tecnologia.webp", alt: "Una red neuronal y unas pautas conectadas a un servidor y un chip" }}>
-  <div class="grid gap-y-pila">
-    <dl class="grid gap-x-12 min-[900px]:grid-cols-2">
-      <Fila etiqueta="Blanda" ancho="6rem">Algoritmos, modelos, métodos de entrenamiento y pautas de uso.</Fila>
-      <Fila etiqueta="Dura" ancho="6rem">Procesadores, servidores y centros de datos. Un mismo modelo rinde distinto según el equipo.</Fila>
-    </dl>
-    <ul class="grid gap-x-8 gap-y-[clamp(0.5rem,2.2vh,1.5rem)] border-t-2 border-white/20 pt-pila min-[480px]:grid-cols-2 min-[900px]:grid-cols-3">
-      {rasgos.map(({ nombre, texto, icono: Icono }) => (
-        <li class="flex animate-rise gap-3 [animation-delay:calc(250ms+sibling-index()*80ms)] motion-reduce:animate-none">
-          <Icono class="mt-0.5 size-7 shrink-0 text-amber" aria-hidden="true" />
-          <div>
-            <p class="font-display text-slide font-extrabold text-amber">{nombre}</p>
-            <p class="mt-0.5 text-slide leading-snug text-body">{texto}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </div>
+<Slide bloque="La IA como tecnología" icono={Cpu} seccion="4.1 y 4.2 · La IA como tecnología" titulo="¿Cómo genera una pista un tutor de IA?" fuente="Monografía, apartados 4.1 y 4.2 · Bunge · Guevara Cely y Castellanos · Russell y Norvig">
+  <ol class="grid gap-6 min-[780px]:grid-cols-3">
+    {proceso.map(([imagen, titulo, texto], i) => (
+      <li class="revelar relative text-center" style={`--demora:${200 + i * 520}ms`}>
+        <img class="acercar mx-auto size-[clamp(6rem,18vh,10rem)] rounded-xl ring-1 ring-white/20" src={`/img/${imagen}.webp`} alt="" />
+        {i < 2 && <ChevronRight class="absolute top-[7vh] -right-7 hidden size-8 text-sky min-[780px]:block" aria-hidden="true" />}
+        <h3 class="mt-2 font-display text-lead font-bold text-amber">{titulo}</h3>
+        <p class="mx-auto mt-1 max-w-[32ch] text-slide leading-tight text-body">{texto}</p>
+      </li>
+    ))}
+  </ol>
+  <ul class="mt-pila grid gap-x-6 gap-y-3 border-t border-line pt-4 min-[480px]:grid-cols-2 min-[780px]:grid-cols-3">
+    {rasgos.map(([nombre, texto], i) => (
+      <li class="revelar leading-snug text-body" style={`--demora:${1700 + i * 100}ms`}>
+        <strong class="block text-sky">{nombre}</strong>{texto}
+      </li>
+    ))}
+  </ul>
 </Slide>

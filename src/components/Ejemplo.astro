@@ -1,0 +1,15 @@
+---
+interface Props {
+  imagen: string;
+  titulo: string;
+  segundo?: boolean;
+}
+const { imagen, titulo, segundo } = Astro.props;
+---
+<div class="revelar flex items-center gap-4" style={segundo ? "--demora:800ms;--desde:1rem" : "--demora:250ms;--desde:-1rem"}>
+  <img src={`/img/${imagen}.webp`} alt="" class="acercar size-[clamp(5rem,21vh,10rem)] shrink-0 rounded-xl ring-1 ring-white/20 max-[780px]:size-20" />
+  <div>
+    <h3 class:list={["font-display text-lead leading-tight font-extrabold", segundo ? "text-sky" : "text-amber"]}>{titulo}</h3>
+    <p class="mt-2 text-slide leading-snug text-body"><slot /></p>
+  </div>
+</div>

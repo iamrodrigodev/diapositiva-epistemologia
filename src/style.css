@@ -42,3 +42,21 @@
   @keyframes twinkle { 50% { opacity: 0.5; } }
   @keyframes radiate { from { scale: 1; opacity: 0.8; } to { scale: 2.4; opacity: 0; } }
 }
+
+[data-red] .on .dot { fill: var(--color-sky); }
+@media (prefers-reduced-motion: no-preference) {
+  .revelar {
+    animation: entrada 550ms cubic-bezier(.2,.8,.2,1) backwards;
+    animation-delay: var(--demora, 0ms);
+  }
+  .acercar {
+    animation: enfoque 1.2s ease-out backwards;
+    animation-delay: var(--demora, 0ms);
+  }
+  @keyframes entrada {
+    from { opacity: 0; transform: translate(var(--desde, 0), .65rem); }
+  }
+  @keyframes enfoque {
+    from { opacity: 0; transform: scale(.88); }
+  }
+}

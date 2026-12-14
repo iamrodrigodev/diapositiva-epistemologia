@@ -1,52 +1,25 @@
 ---
-import { Ban, CircleCheck, Landmark, Scale, TriangleAlert } from "@lucide/astro";
+import { Ban, CircleCheck, Landmark, TriangleAlert } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
-import { col, ico } from "../../ui";
-
+import Ejemplo from "../../components/Ejemplo.astro";
 const niveles = [
-  { nombre: "Indebido", regla: "Prohibido", ejemplo: "Usar biometría en tiempo real para categorizar personas en espacios públicos, salvo excepciones.", icono: Ban, color: "text-[#ffb5b5]" },
-  { nombre: "Riesgo alto", regla: "Permitido con condiciones", ejemplo: "Evaluar a niños y adolescentes, seleccionar personal, evaluar créditos o decidir el acceso a servicios de salud. Exige supervisión humana.", icono: TriangleAlert, color: "text-amber" },
-  { nombre: "Aceptable", regla: "Permitido", ejemplo: "Los demás usos.", icono: CircleCheck, color: "text-sky" },
-];
-const comparacion = [
-  { aspecto: "Norma", peru: "Ley N.º 31814 y su reglamento de 2025", ue: "Reglamento (UE) 2024/1689" },
-  { aspecto: "Propósito", peru: "Promover el uso de la IA", ue: "Armonizar el mercado y proteger derechos" },
-  { aspecto: "Sanción", peru: "Sin régimen propio. Remite a la Ley N.º 29733 y a la responsabilidad de funcionarios.", ue: "En los casos más graves, hasta 35 millones de euros o el 7 % de la facturación mundial." },
+  { nombre: "Uso indebido", regla: "Prohibido", ejemplo: "Categorizar personas en espacios públicos con biometría en tiempo real, salvo excepciones.", icono: Ban, color: "text-[#ffb5b5]" },
+  { nombre: "Riesgo alto", regla: "Con condiciones", ejemplo: "La selección de personal requiere supervisión humana.", icono: TriangleAlert, color: "text-amber" },
+  { nombre: "Riesgo aceptable", regla: "Permitido", ejemplo: "Los demás usos de la IA.", icono: CircleCheck, color: "text-sky" },
 ];
 ---
-
-<Slide bloque="Regulación en el Perú" icono={Landmark} seccion="6.1 y 6.2 Marcos peruano y europeo" titulo="Riesgos y sanciones en Perú y la UE" fuente="Monografía, §§ 6.1 y 6.2 · D.S. N.º 115-2025-PCM, arts. 22–24, 26, 31 y 34 · Reglamento (UE) 2024/1689, arts. 1 y 99" imagen={{ src: "/img/regulacion.webp", alt: "Una pirámide de tres niveles de riesgo junto a una balanza" }}>
-  <div class="grid gap-x-12 gap-y-6 min-[780px]:grid-cols-[1fr_1.3fr] min-[780px]:max-[900px]:gap-x-4">
-    <div>
-      <h3 class={col}><TriangleAlert class={ico} />Tres niveles en el Perú</h3>
-      <ul class="mt-2 grid gap-y-[clamp(0.35rem,1.15vh,0.75rem)]">
-        {niveles.map(({ nombre, regla, ejemplo, icono: Icono, color }) => (
-          <li class="grid animate-rise grid-cols-[auto_1fr] gap-x-3 [animation-delay:calc(200ms+sibling-index()*90ms)] motion-reduce:animate-none">
-            <Icono class:list={["mt-0.5 size-6", color]} aria-hidden="true" />
-            <div>
-              <p class:list={["font-display text-slide font-extrabold", color]}>{nombre}: {regla.toLowerCase()}</p>
-              <p class="text-slide leading-snug text-body">{ejemplo}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-    <div>
-      <h3 class={col}><Scale class={ico} />Perú frente a la Unión Europea</h3>
-      <table class="mt-2 w-full table-fixed text-left text-slide leading-snug">
-        <thead class="text-meta tracking-[0.12em] uppercase">
-          <tr><th scope="col" class="w-1/4 pb-2 min-[1000px]:w-[18%]"><span class="sr-only">Aspecto</span></th><th scope="col" class="pb-2 font-bold text-amber">Perú</th><th scope="col" class="pb-2 pl-2 font-bold text-sky min-[500px]:pl-5">Unión Europea</th></tr>
-        </thead>
-        <tbody class="text-body">
-          {comparacion.map((c) => (
-            <tr class="border-t border-white/20 align-top">
-              <th scope="row" class="py-1 pr-2 font-display font-extrabold text-fg">{c.aspecto}</th>
-              <td class="py-1">{c.peru}</td>
-              <td class="py-1 pl-2 min-[500px]:pl-5">{c.ue}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+<Slide bloque="Regulación en el Perú" icono={Landmark} seccion="6.1 y 6.2 · Marcos peruano y europeo" titulo="¿Cómo se regula la IA según el riesgo?" fuente="Monografía, apartados 6.1 y 6.2 · D.S. N.º 115-2025-PCM, arts. 22–24, 26, 31 y 34 · Reglamento (UE) 2024/1689, art. 99">
+  <h3 class="mb-3 font-display text-lead font-bold">Tres niveles en el Perú</h3>
+  <ul class="grid gap-4 min-[780px]:grid-cols-3">
+    {niveles.map(({ nombre, regla, ejemplo, icono: Icono, color }, i) => (
+      <li class="revelar" style={`--demora:${200 + i * 300}ms`}>
+        <h4 class:list={["flex items-center gap-2 font-display text-slide font-bold", color]}><Icono class="size-6" aria-hidden="true" />{nombre}</h4>
+        <p class="mt-1 text-[1.05rem] leading-snug text-body"><strong class="text-fg">{regla}.</strong> {ejemplo}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="revelar mt-pila grid gap-6 border-t border-line pt-5 min-[780px]:grid-cols-2" style="--demora:1050ms">
+    <Ejemplo imagen="peru" titulo="Perú · Ley N.º 31814">Sin régimen sancionador propio. Remite a la Ley N.º 29733 y a la responsabilidad de funcionarios.</Ejemplo>
+    <Ejemplo imagen="europa" titulo="Unión Europea" segundo>En los casos más graves, multas de hasta <strong class="text-fg">35 millones de euros</strong> o el <strong class="text-fg">7 %</strong> de la facturación mundial.</Ejemplo>
   </div>
 </Slide>

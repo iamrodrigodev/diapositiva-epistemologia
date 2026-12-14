@@ -12,3 +12,9 @@ Las imágenes de la tabla provienen de Wikimedia Commons y se adaptaron para la 
 | chatgpt.svg | File:ChatGPT logo.svg | OpenAI | Dominio público (logo de texto simple); marca registrada de OpenAI |
 
 Las ilustraciones WebP se incorporaron al proyecto sin datos de autoría, procedencia ni licencia. La atribución está pendiente para `autonomia.webp`, `datos.webp`, `generativa.webp`, `necesidad.webp`, `reglas.webp`, `regulacion.webp`, `rostros.webp`, `seleccion.webp`, `tecnologia.webp`, `verificacion.webp` y `verificar.webp`.
+
+Las ilustraciones de la línea de tiempo, las siete disciplinas, el índice y los componentes tecnológicos se generaron con OpenAI ImageGen para esta presentación. La escena de Dartmouth es una recreación ilustrativa. Archivos en `public/img` — neurona.webp, dartmouth.webp, profundo.webp, atencion.webp, logica.webp, matematicas.webp, informatica.webp, estadistica.webp, neurociencia.webp, linguistica.webp, filosofia.webp, experto.webp, programa.webp, servidores.webp, estudio.webp, justicia.webp.
+
+Las ilustraciones de cabecera con el sufijo `-azul.webp` también se generaron con OpenAI ImageGen. La conversación con ChatGPT es un ejemplo redactado a partir del apartado 2.3 de la monografía.
+
+Para los ejemplos de las diapositivas 7 a 16 se generaron con OpenAI ImageGen las siguientes ilustraciones en `public/img` — envio.webp, reintegro.webp, biblioteca.webp, matematicas-aula.webp, pista.webp, respuesta.webp, entrevista.webp, microfono.webp, fuentes.webp, tareas.webp, multimedia.webp, examen.webp, revision.webp, etiqueta.webp, peru.webp, europa.webp. Las escenas de aula son ilustrativas.

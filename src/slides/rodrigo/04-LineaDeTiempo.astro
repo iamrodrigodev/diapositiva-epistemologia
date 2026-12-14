@@ -1,36 +1,21 @@
 ---
-import { Bot, Brain, Layers, ListChecks, MessagesSquare, Network, Route, Users } from "@lucide/astro";
+import { Route } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 import Linea from "../../components/Linea.astro";
-
 const hitos = [
-  { anio: "1943", texto: "McCulloch y Pitts modelan una neurona con umbral de activación", icono: Brain },
-  { anio: "1950", texto: "Turing propone el juego de la imitación", icono: Bot, foto: "/img/turing.jpg", alt: "Alan Turing" },
-  { anio: "1956", texto: "Dartmouth: nace la «IA»", icono: Users },
-  { anio: "1970–1980", texto: "Sistemas expertos basados en reglas", icono: ListChecks },
-  { anio: "2012", texto: "Auge del aprendizaje profundo", icono: Network },
-  { anio: "2017", texto: "Aparece la arquitectura Transformer", icono: Layers },
-  { anio: "2022", texto: "A fines de año, ChatGPT se abre al público", icono: MessagesSquare, foto: "/img/chatgpt.svg", alt: "Logo de ChatGPT" },
-];
-const dartmouth = [
-  { nombre: "McCarthy", foto: "/img/mccarthy.jpg" },
-  { nombre: "Minsky", foto: "/img/minsky.jpg" },
-  { nombre: "Shannon", foto: "/img/shannon.jpg" },
+  { anio: "1943", texto: "McCulloch y Pitts modelan una neurona artificial.", foto: "/img/neurona.webp", alt: "Una neurona recibe señales" },
+  { anio: "1950", texto: "Turing propone el juego de la imitación.", foto: "/img/turing.jpg", alt: "Alan Turing" },
+  { anio: "1956", texto: "En Dartmouth nace la IA como disciplina.", foto: "/img/dartmouth.webp", alt: "Recreación de un encuentro académico de los años cincuenta" },
+  { anio: "1970–1980", texto: "Los sistemas expertos aplican reglas.", foto: "/img/experto.webp", alt: "Computadora con un árbol de decisiones" },
+  { anio: "2012", texto: "Las redes profundas reconocen imágenes.", foto: "/img/profundo.webp", alt: "Varias capas de una red analizan la imagen de un gato" },
+  { anio: "2017", texto: "El Transformer relaciona palabras en contexto.", foto: "/img/atencion.webp", alt: "Relaciones entre elementos de una secuencia" },
+  { anio: "2022", texto: "ChatGPT abre el diálogo con la IA al público.", foto: "/img/chatgpt.svg", alt: "ChatGPT" },
 ];
 ---
-
-<Slide bloque="Origen científico" icono={Route} seccion="2.1 y 2.2 Antecedentes y Dartmouth" titulo="Del modelo de neurona de 1943 a ChatGPT en 2022" fuente="Monografía, apartados 2.1 y 2.2 y Figura 1; Russell y Norvig (2021). Fotos: Wikimedia Commons">
+<Slide bloque="Origen científico" icono={Route} seccion="2.1 a 2.5 · Evolución de la IA" titulo="De la neurona artificial a ChatGPT" fuente="Monografía, figura 1 · Turing y logotipo de ChatGPT, Wikimedia Commons · Escena de Dartmouth ilustrativa">
   <Linea hitos={hitos} />
-  <div class="mt-pila grid items-center gap-x-8 gap-y-4 border-t-2 border-white/20 pt-pila min-[780px]:grid-cols-[auto_1fr_auto] min-[780px]:max-[900px]:gap-x-4">
-    <img src="/img/dartmouth-1955.png" width="600" height="291" alt="Portada de la propuesta de Dartmouth, 31 de agosto de 1955" class="h-[clamp(4.5rem,14vh,8.5rem)] w-auto -rotate-2 animate-rise rounded-sm shadow-[0_10px_30px_#0006] ring-1 ring-white/40 [animation-delay:900ms] motion-reduce:animate-none" />
-    <p class="text-slide leading-snug text-body">La expresión <strong class="text-fg">«inteligencia artificial»</strong> se acuñó en esta propuesta, redactada en 1955 por McCarthy, Minsky, Rochester y Shannon.</p>
-    <ul class="flex flex-wrap gap-5">
-      {dartmouth.map((p, i) => (
-        <li class="flex animate-pop flex-col items-center gap-1.5 motion-reduce:animate-none" style={`animation-delay:${1000 + i * 120}ms`}>
-          <img src={p.foto} alt={p.nombre} width="320" height="320" class="size-[clamp(3.25rem,10vh,5.5rem)] rounded-full object-cover ring-2 ring-amber grayscale" />
-          <span class="text-meta font-semibold text-fg">{p.nombre}</span>
-        </li>
-      ))}
-    </ul>
+  <div class="revelar mt-pila flex flex-wrap items-center gap-5 border-t border-line pt-4 min-[780px]:flex-nowrap" style="--demora:1450ms">
+    <img src="/img/dartmouth-1955.png" alt="Propuesta de Dartmouth de 1955" class="h-[clamp(4rem,11vh,7rem)] w-auto -rotate-2 rounded-sm shadow-lg" />
+    <p class="max-w-[55ch] text-slide leading-snug text-body">McCarthy, Minsky, Rochester y Shannon usaron el término <strong class="text-amber">«inteligencia artificial»</strong> en 1955, al proponer el encuentro de Dartmouth.</p>
   </div>
 </Slide>

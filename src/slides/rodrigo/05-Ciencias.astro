@@ -1,43 +1,38 @@
 ---
-import { Binary, BookOpen, Brain, ChartLine, Cpu, Languages, Lightbulb, Sigma } from "@lucide/astro";
+import { Lightbulb } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 import { col } from "../../ui";
-
 const ciencias = [
-  { nombre: "Lógica", aporte: "Expresar reglas y derivar conclusiones", icono: Binary },
-  { nombre: "Matemáticas", aporte: "Teoría de la computación y probabilidad", icono: Sigma },
-  { nombre: "Informática", aporte: "Ejecutar reglas en máquinas reales", icono: Cpu },
-  { nombre: "Estadística", aporte: "Estimar relaciones y medir el error", icono: ChartLine },
-  { nombre: "Neurociencia", aporte: "Modelar neuronas y estudiar el aprendizaje", icono: Brain },
-  { nombre: "Lingüística", aporte: "Tratar el lenguaje humano", icono: Languages },
-  { nombre: "Filosofía", aporte: "Preguntar qué significa pensar", icono: BookOpen },
+  ["Lógica", "logica", "Aplicar reglas y deducir conclusiones"],
+  ["Matemáticas", "matematicas", "Calcular probabilidades"],
+  ["Informática", "informatica", "Ejecutar algoritmos"],
+  ["Estadística", "estadistica", "Estimar patrones y medir errores"],
+  ["Neurociencia", "neurociencia", "Modelar neuronas"],
+  ["Lingüística", "linguistica", "Analizar el lenguaje"],
+  ["Filosofía", "filosofia", "Preguntar qué significa pensar"],
 ];
 ---
-
-<Slide bloque="Origen científico" icono={Lightbulb} seccion="2.3 y 2.4 Ciencias y aprendizaje automático" titulo="¿Cómo decide una tienda cuándo reponer productos?" fuente="Monografía, apartados 2.3 y 2.4">
+<Slide bloque="Origen científico" icono={Lightbulb} seccion="2.3 y 2.4 · Ciencias y aprendizaje automático" titulo="¿Qué aportan las siete disciplinas a la IA?" fuente="Monografía, apartados 2.3 y 2.4">
   <div class="grid gap-y-pila">
-    <ul class="grid grid-cols-2 gap-x-5 gap-y-4 min-[550px]:grid-cols-4 min-[900px]:grid-cols-7">
-      {ciencias.map(({ nombre, aporte, icono: Icono }) => (
-        <li class="animate-rise [animation-delay:calc(150ms+sibling-index()*80ms)] motion-reduce:animate-none">
-          <Icono class="size-7 text-amber" aria-hidden="true" />
-          <p class="mt-2 font-display text-slide font-extrabold text-amber">{nombre}</p>
-          <p class="mt-1 text-meta leading-snug text-body">{aporte}</p>
+    <ul class="grid grid-cols-2 gap-4 min-[550px]:grid-cols-4 min-[780px]:grid-cols-7 min-[780px]:gap-2 min-[1024px]:gap-4">
+      {ciencias.map(([nombre, imagen, aporte], i) => (
+        <li class="revelar text-center" style={`--demora:${180+i*130}ms`}>
+          <img class="acercar mx-auto aspect-square w-[86%] max-w-[17vh] rounded-full ring-2 ring-sky/40" src={`/img/${imagen}.webp`} alt="" />
+          <h3 class="mt-3 font-display text-[1.02rem] font-extrabold tracking-tight text-amber">{nombre}</h3>
+          <p class="mt-1 text-[.94rem] leading-tight text-body">{aporte}</p>
         </li>
       ))}
     </ul>
-    <div class="grid gap-x-6 gap-y-4 border-t-2 border-white/20 pt-pila min-[780px]:grid-cols-2">
-      <div class="flex flex-col items-start gap-4 min-[480px]:flex-row">
-        <img src="/img/reglas.webp" width="720" height="389" alt="Diagrama de flujo con reglas junto a un estante de tienda" class="h-[clamp(4.5rem,12vh,7rem)] w-auto shrink-0 min-[780px]:max-[900px]:h-12" />
-        <div>
+    <div class="border-t border-line pt-4">
+      <p class="mb-3 font-display text-lead font-bold">¿Cuándo debe reponer productos una tienda?</p>
+      <div class="grid gap-5 min-[780px]:grid-cols-2">
+        <div class="revelar border-l-4 border-amber pl-4" style="--demora:1100ms">
           <h3 class={col}>Regla programada</h3>
-          <p class="mt-1 text-slide leading-snug text-body">Si quedan <strong class="text-fg">cinco unidades</strong>, hacer un pedido. Una persona define la condición y la acción.</p>
+          <p class="mt-1 text-slide leading-snug text-body">Una persona fija la regla. Cuando quedan <strong class="text-fg">cinco unidades</strong>, el sistema hace un pedido.</p>
         </div>
-      </div>
-      <div class="flex flex-col items-start gap-4 min-[480px]:flex-row">
-        <img src="/img/datos.webp" width="720" height="389" alt="Gráfico de puntos con línea de tendencia y margen de error junto a un estante" class="h-[clamp(4.5rem,12vh,7rem)] w-auto shrink-0 min-[780px]:max-[900px]:h-12" />
-        <div>
+        <div class="revelar border-l-4 border-sky pl-4" style="--demora:1450ms">
           <h3 class={col}>Aprendizaje automático</h3>
-          <p class="mt-1 text-slide leading-snug text-body">El modelo aprende de las <strong class="text-fg">ventas anteriores</strong> y estima la demanda de la próxima semana con un margen de error.</p>
+          <p class="mt-1 text-slide leading-snug text-body">El modelo usa las <strong class="text-fg">ventas anteriores</strong> para estimar la demanda de la próxima semana.</p>
         </div>
       </div>
     </div>
