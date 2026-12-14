@@ -2,21 +2,21 @@
 import { Flag } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 const pasos = [
-  ["Comprobar los datos", "verificar-azul", "¿Qué fuente los respalda?"],
-  ["Explicar la respuesta", "microfono", "¿Puedo justificarla con mis palabras?"],
-  ["Corregir los errores", "verificacion-azul", "¿Qué cambiaría ante nueva evidencia?"],
+  ["Predecir", "datos", "La IA puede acertar cuánto se venderá sin explicar por qué."],
+  ["Aprender", "estudio", "¿Puedo resolver el ejercicio y explicar mis pasos sin ayuda?"],
+  ["Asumir la responsabilidad", "revision", "Quien toma la decisión debe poder revisarla y corregirla."],
 ];
 ---
-<Slide bloque="Conclusiones" icono={Flag} seccion="Conclusiones" titulo="¿Cuándo podemos confiar en una respuesta de la IA?" fuente="Monografía, conclusiones 9 y 11 a 14 · Referencias completas en la página 22">
+<Slide bloque="Conclusiones" icono={Flag} seccion="Conclusiones" titulo="¿Cuándo podemos confiar en una respuesta de la IA?" fuente="Monografía, conclusiones 3, 7–9 y 11–14 · Referencias completas en la página 22">
   <ol class="grid gap-5 min-[780px]:grid-cols-3">
-    {pasos.map(([accion, imagen, pregunta], i) => (
+    {pasos.map(([accion, imagen, idea], i) => (
       <li class="revelar text-center" style={`--demora:${200 + i * 500}ms`}>
         <img src={`/img/${imagen}.webp`} alt="" class="acercar mx-auto size-[clamp(6rem,18vh,10rem)] rounded-full ring-2 ring-sky/50" />
         <h3 class="mt-3 font-display text-lead font-bold text-amber">{accion}</h3>
-        <p class="mt-1 text-[1.05rem] leading-tight text-body">{pregunta}</p>
+        <p class="mt-1 text-[1.05rem] leading-tight text-body">{idea}</p>
       </li>
     ))}
   </ol>
-  <p class="revelar mx-auto my-5 max-w-[55ch] text-center font-display text-[1.4rem] leading-tight font-bold text-balance" style="--demora:1850ms">Podemos confiar en la ayuda de la IA cuando somos capaces de comprobar el resultado.</p>
+  <p class="revelar mx-auto my-5 max-w-[55ch] text-center font-display text-[1.4rem] leading-tight font-bold text-balance" style="--demora:1850ms">El valor de la IA depende de <span class="text-amber">qué tarea delegamos</span> y de <span class="text-amber">quién puede comprobar el resultado</span>.</p>
   <p class="border-t border-line pt-3 text-meta leading-snug text-muted"><strong class="text-fg">Referencias</strong> · Bastani et al. (2025) · Bunge (s. f.) · Guevara Cely y Castellanos (2000) · Russell y Norvig (2021) · D.S. N.º 115-2025-PCM · Reglamento (UE) 2024/1689</p>
 </Slide>

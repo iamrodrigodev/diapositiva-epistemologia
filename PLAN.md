@@ -25,7 +25,7 @@
 | 5 | Ciencias y cambio de enfoque | 2.3 y 2.4 | Ciencias que le dieron origen. De reglas escritas a aprendizaje automático |
 | 6 | IA generativa | 2.5 | Transformer (2017) y acceso público en 2022. El diálogo «queda poco» muestra cómo influye el contexto |
 
-**Para explicar:** Para el hito de 1943, explica que la neurona suma señales y se activa cuando la suma supera un umbral. Usa el ejemplo de la tienda para distinguir una regla programada de una predicción aprendida de los datos. Al llegar al Transformer, pregunta qué significa «queda poco». ¿Quedan pocas unidades o queda poco tiempo para pedir? Explica cómo la atención permite relacionar las palabras con su contexto.
+**Para explicar:** Para el hito de 1943, explica que la neurona suma señales y se activa cuando la suma supera un umbral. Usa la tienda para distinguir una regla programada de una predicción. La IA puede acertar cuánto se venderá sin explicar por qué cambia la demanda. Al llegar al Transformer, pregunta qué significa «queda poco». ¿Quedan pocas unidades o queda poco tiempo para pedir? Explica cómo la atención permite relacionar las palabras con su contexto.
 
 **Pase:** «¿Qué pasa cuando dos personas usan las mismas palabras para pedir cosas distintas? Adriana tiene un ejemplo con dos clientes».
 
@@ -63,7 +63,7 @@
 
 «Miren la primera fila. Con el asistente general, el grupo rindió un 48 % más durante la práctica. Cuando todos hicieron la prueba sin ayuda, ese grupo rindió cerca de un 17 % menos que el de referencia».
 
-«Ahora miren la segunda fila. El tutor daba pistas para que el alumno razonara. Con él rindieron un 127 % más en la práctica. En la prueba sin ayuda, no hubo una diferencia importante frente al grupo de referencia. Por eso importa cómo se ofrece la ayuda y qué puede hacer el alumno cuando se la quitamos».
+«Ahora miren la segunda fila. El tutor daba pistas para que el alumno razonara. Con él rindieron un 127 % más en la práctica. En la prueba sin ayuda, no hubo una diferencia importante frente al grupo de referencia. Rendir mejor con ayuda no garantiza aprender más. La prueba final muestra qué puede resolver cada alumno por su cuenta».
 
 *Si preguntan por las cifras.* El 17 % compara a dos grupos en la prueba final. Los porcentajes expresan diferencias relativas entre grupos. La figura 2 describe el resultado final del tutor como «sin diferencia importante», sin precisar un porcentaje. El estudio se hizo en matemáticas y en un contexto concreto.
 
@@ -99,7 +99,7 @@
 
 «El reglamento peruano distingue tres niveles. Hay usos prohibidos, otros que exigen condiciones y otros de riesgo aceptable. Pensemos en la contratación. Es de riesgo alto porque afecta a personas. La supervisión exige que alguien pueda detener, corregir o invalidar la decisión del sistema».
 
-«Perú y la Unión Europea comparten el enfoque de riesgo. El reglamento peruano remite a la Ley N.º 29733 y a la responsabilidad de los funcionarios. El europeo fija multas propias. Las cantidades que ven corresponden al máximo para las infracciones más graves».
+«Perú y la Unión Europea comparten el enfoque de riesgo. El reglamento peruano no fija sanciones propias. Remite a la Ley N.º 29733 y a la responsabilidad de los funcionarios. El europeo fija multas propias. Las cantidades que ven corresponden al máximo para las infracciones más graves».
 
 **15 · Qué propone el grupo (pp. 18–19)**
 

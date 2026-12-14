@@ -12,7 +12,7 @@ const ciencias = [
   ["Filosofía", "filosofia", "Preguntar qué significa pensar"],
 ];
 ---
-<Slide bloque="Origen científico" icono={Lightbulb} seccion="2.3 y 2.4 · Ciencias y aprendizaje automático" titulo="¿Qué aportan las siete disciplinas a la IA?" fuente="Monografía, apartados 2.3 y 2.4">
+<Slide bloque="Origen científico" icono={Lightbulb} seccion="2.3 y 2.4 · Ciencias y aprendizaje automático" titulo="¿Qué aportan las siete disciplinas a la IA?" fuente="Monografía, apartados 2.3 y 2.4 · Conclusión 3">
   <div class="grid gap-y-pila">
     <ul class="grid grid-cols-2 gap-4 min-[550px]:grid-cols-4 min-[780px]:grid-cols-7 min-[780px]:gap-2 min-[1024px]:gap-4">
       {ciencias.map(([nombre, imagen, aporte], i) => (
@@ -24,15 +24,15 @@ const ciencias = [
       ))}
     </ul>
     <div class="border-t border-line pt-4">
-      <p class="mb-3 font-display text-lead font-bold">¿Cuándo debe reponer productos una tienda?</p>
+      <p class="mb-3 font-display text-lead font-bold">¿Puede la IA predecir las ventas sin saber por qué cambian?</p>
       <div class="grid gap-5 min-[780px]:grid-cols-2">
         <div class="revelar border-l-4 border-amber pl-4" style="--demora:1100ms">
           <h3 class={col}>Regla programada</h3>
-          <p class="mt-1 text-slide leading-snug text-body">Una persona fija la regla. Cuando quedan <strong class="text-fg">cinco unidades</strong>, el sistema hace un pedido.</p>
+          <p class="mt-1 text-slide leading-snug text-body">La tienda hace un pedido cuando quedan <strong class="text-fg">cinco unidades</strong>.</p>
         </div>
         <div class="revelar border-l-4 border-sky pl-4" style="--demora:1450ms">
           <h3 class={col}>Aprendizaje automático</h3>
-          <p class="mt-1 text-slide leading-snug text-body">El modelo usa las <strong class="text-fg">ventas anteriores</strong> para estimar la demanda de la próxima semana.</p>
+          <p class="mt-1 text-slide leading-snug text-body">La IA usa <strong class="text-fg">ventas anteriores</strong> para estimar la demanda. Puede acertar sin explicar la causa.</p>
         </div>
       </div>
     </div>
