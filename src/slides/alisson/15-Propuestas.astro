@@ -1,0 +1,27 @@
+---
+import { FileCheck, ScanFace, GraduationCap, ListChecks, Tag, UserRoundSearch } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+
+const propuestas = [
+  { titulo: "Revisión humana a pedido", falta: "No hay un procedimiento para que el afectado pida revisión", propuesta: "En empleo, crédito, salud o educación, el afectado pide que una persona con facultad para cambiar el resultado lo revise, en un plazo máximo", icono: UserRoundSearch },
+  { titulo: "La biometría no basta como prueba", falta: "Admite excepciones a la biometría en tiempo real", propuesta: "Ninguna detención o sanción se basa solo en una coincidencia de reconocimiento facial", icono: ScanFace },
+  { titulo: "Etiquetar lo generado", falta: "No exige identificar lo generado con IA", propuesta: "Etiqueta obligatoria cuando circule en nombre de una institución", icono: Tag },
+  { titulo: "Auditar sesgos en selección", falta: "No exige comprobar si discrimina", propuesta: "Revisión anual del trato a grupos protegidos y resumen público", icono: FileCheck },
+  { titulo: "IA en la evaluación universitaria", falta: "Solo cubre a niños y adolescentes", propuesta: "Reservar evaluación individual sin asistencia y declarar cómo se usó la IA", icono: GraduationCap },
+];
+---
+
+<Slide bloque="Regulación en el Perú" icono={ListChecks} seccion="6.3 Propuestas de regulación" titulo="Cinco propuestas del grupo" fuente="Monografía, apartado 6.3; D.S. N.º 115-2025-PCM, arts. 23 a 31">
+  <ol class="grid gap-y-[clamp(0.3rem,1.2vh,0.75rem)]">
+    {propuestas.map(({ titulo, falta, propuesta, icono: Icono }, i) => (
+      <li class:list={["grid animate-rise grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.5fr)] items-center gap-x-6 rounded-lg px-3 py-[clamp(0.3rem,1.2vh,0.75rem)] [animation-delay:calc(200ms+sibling-index()*90ms)] motion-reduce:animate-none", i === 0 ? "bg-white/8 ring-1 ring-amber/60" : "border-t border-white/20"]}>
+        <span class="grid size-8 place-items-center rounded-full bg-amber font-display text-slide font-extrabold text-bar">{i + 1}</span>
+        <div>
+          <p class="flex items-center gap-2 font-display text-slide leading-snug font-extrabold text-fg"><Icono class="size-5 shrink-0 text-amber" aria-hidden="true" />{titulo}</p>
+          <p class="mt-0.5 text-meta leading-snug text-muted">Hoy: {falta.charAt(0).toLowerCase() + falta.slice(1)}</p>
+        </div>
+        <p class="text-slide leading-snug text-body"><span class="sr-only">Proponemos: </span>{propuesta}</p>
+      </li>
+    ))}
+  </ol>
+</Slide>

@@ -1,10 +1,8 @@
 ---
 import { CalendarDays, ChevronLeft, ChevronRight, Clock, MapPin, Timer } from "@lucide/astro";
 import { bar } from "../ui";
-import { bloques, total } from "../data/deck";
+import { bloques, total, expositor } from "../data/deck";
 let k = 0;
-// Color de cada integrante en el selector: diapositivas 1-5 Adriana, 6-10 Alisson, 11-15 Rodrigo.
-const color = (i: number) => (i <= 5 ? "#5ee0ff" : i <= 10 ? "#e5484d" : "#0b0f1a");
 const grupos = bloques.map((b) => ({ ...b, idx: Array.from({ length: b.n }, () => ++k) }));
 const btn = "grid size-9 touch-manipulation place-items-center rounded-md border border-line text-fg transition-colors hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-amber disabled:text-muted disabled:opacity-60 disabled:hover:bg-transparent";
 ---
@@ -18,7 +16,7 @@ const btn = "grid size-9 touch-manipulation place-items-center rounded-md border
         <li class="flex items-center" title={b.nombre}>
           {b.idx.map((i) => (
             <button data-seg type="button" aria-label={`Ir a la diapositiva ${i}: ${b.nombre}`} class="group grid h-8 cursor-pointer touch-manipulation place-items-center px-0.5 focus-visible:outline-2 focus-visible:outline-amber disabled:cursor-not-allowed">
-              <span class="block h-2.5 w-3.5 rounded-xs bg-(--c) opacity-70 ring-1 ring-white/40 transition-[height,opacity,box-shadow] duration-200 group-enabled:group-hover:h-4 group-enabled:group-hover:opacity-100 group-disabled:opacity-35 group-data-hecho:opacity-100 group-data-actual:h-5 group-data-actual:opacity-100 group-data-actual:ring-2 group-data-actual:ring-white" style={`--c:${color(i)}`}></span>
+              <span class="block h-2.5 w-3.5 rounded-xs bg-(--c) opacity-70 ring-1 ring-white/40 transition-[height,opacity,box-shadow] duration-200 group-enabled:group-hover:h-4 group-enabled:group-hover:opacity-100 group-disabled:opacity-35 group-data-hecho:opacity-100 group-data-actual:h-5 group-data-actual:opacity-100 group-data-actual:ring-2 group-data-actual:ring-white" style={`--c:${expositor(i).color}`}></span>
             </button>
           ))}
         </li>

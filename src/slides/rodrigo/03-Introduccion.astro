@@ -1,0 +1,28 @@
+---
+import { EyeOff, Lightbulb, Target } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+import Fila from "../../components/Fila.astro";
+import { col, ico } from "../../ui";
+
+---
+
+<Slide bloque="Introducción" icono={Target} seccion="1.1 a 1.4 Introducción" titulo="Producir una respuesta se volvió fácil; verificarla sigue siendo difícil" fuente="Monografía, apartados 1.1 a 1.4" imagen={{ src: "/img/verificar.webp", alt: "Una persona revisa con lupa una respuesta que sale de un chat" }}>
+  <div class="grid gap-x-12 gap-y-4 min-[900px]:grid-cols-2">
+    <div>
+      <h3 class={col}><EyeOff class={ico} />El problema</h3>
+      <dl class="mt-2">
+        <Fila etiqueta="1" ancho="1.5rem">Aprende patrones: da la respuesta más probable, no una demostrada.</Fila>
+        <Fila etiqueta="2" ancho="1.5rem">No se ve cómo llegó a su respuesta.</Fila>
+        <Fila etiqueta="3" ancho="1.5rem">Se puede usar sin saber nada del tema.</Fila>
+      </dl>
+    </div>
+    <div>
+      <h3 class={col}><Lightbulb class={ico} />Por qué importa</h3>
+      <dl class="mt-2">
+        <Fila etiqueta="Teórica" ancho="5.5rem">¿Se puede confiar en una fuente que no responde por lo que afirma?</Fila>
+        <Fila etiqueta="Práctica" ancho="5.5rem">Ya se usa para leer, resumir y redactar.</Fila>
+        <Fila etiqueta="Social" ancho="5.5rem">La Ley N.º 31814 y su reglamento clasifican los usos por riesgo.</Fila>
+      </dl>
+    </div>
+  </div>
+</Slide>

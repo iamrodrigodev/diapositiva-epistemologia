@@ -1,0 +1,35 @@
+---
+import { Flag, ListOrdered } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+import { bloques, inicios, expositor } from "../../data/deck";
+
+// Un renglón por capítulo, con sus diapositivas y quién lo expone; cada renglón lleva a su primera diapositiva.
+const capitulos = bloques
+  .map((b, k) => ({ ...b, desde: inicios[k], hasta: inicios[k] + b.n - 1 }))
+  .filter((b) => b.cap !== undefined)
+  .map((b) => ({
+    ...b,
+    quienes: [...new Map(Array.from({ length: b.n }, (_, j) => expositor(b.desde + j)).map((e) => [e.nombre, e])).values()],
+  }));
+---
+
+<Slide bloque="Índice" icono={ListOrdered} seccion="Índice" titulo="Seis capítulos y las conclusiones" fuente="Monografía, índice">
+  <ol class="grid gap-y-[clamp(0.15rem,0.8vh,0.5rem)]">
+    {capitulos.map((c) => (
+      <li class="animate-rise [animation-delay:calc(150ms+sibling-index()*70ms)] motion-reduce:animate-none">
+        <a href={`#${c.desde}`} class="grid grid-cols-[3rem_minmax(0,1fr)_7rem_auto] items-center gap-x-6 rounded-lg border-t border-white/20 px-3 py-[clamp(0.3rem,1.1vh,0.7rem)] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-amber">
+          <span class="font-display text-lead font-extrabold text-amber">{c.cap || <Flag class="size-6" aria-label="Sin número" />}</span>
+          <span class="font-display text-slide leading-tight font-bold text-fg">{c.titulo ?? c.nombre}</span>
+          <span class="text-meta text-muted tabular-nums">{c.n === 1 ? `Diap. ${c.desde}` : `Diap. ${c.desde}–${c.hasta}`}</span>
+          <span class="flex justify-end gap-4">
+            {c.quienes.map((e) => (
+              <span class="flex items-center gap-2 text-slide text-body">
+                <span class="size-3 rounded-xs ring-1 ring-white/40" style={`background:${e.color}`} aria-hidden="true"></span>{e.nombre}
+              </span>
+            ))}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</Slide>

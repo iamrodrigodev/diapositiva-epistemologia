@@ -1,0 +1,33 @@
+---
+import { Gauge, Scale } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+import Fila from "../../components/Fila.astro";
+import { col, ico } from "../../ui";
+---
+
+<Slide bloque="Transformación del conocimiento" icono={Gauge} seccion="5.2 Dependencia y autonomía" titulo="Ser autónomo es poder explicar, comprobar y corregir" fuente="Monografía, apartado 5.2" imagen={{ src: "/img/autonomia.webp", alt: "Una estudiante revisa su procedimiento con calculadora y cuaderno" }}>
+  <div class="grid gap-x-12 gap-y-6 min-[900px]:grid-cols-[1fr_1.25fr]">
+    <div>
+      <h3 class={col}><Gauge class={ico} />La frecuencia dice poco</h3>
+      <p class="mt-2 text-slide leading-snug text-body">Quien usa la calculadora a diario nota el cero de más porque sabe qué cifra esperar. Otro acepta la primera que aparece y no puede detectar el error.</p>
+      <dl class="mt-3">
+        <Fila etiqueta="Explicar" ancho="7rem">una respuesta</Fila>
+        <Fila etiqueta="Comprobar" ancho="7rem">un supuesto</Fila>
+        <Fila etiqueta="Corregir" ancho="7rem">una conclusión ante evidencia nueva</Fila>
+      </dl>
+    </div>
+    <div>
+      <h3 class={col}><Scale class={ico} />Qué ayuda se pide</h3>
+      <table class="mt-3 w-full text-left text-slide leading-snug">
+        <thead class="text-meta tracking-[0.12em] uppercase">
+          <tr><th class="pb-2 font-bold text-sky">Deja la tarea al estudiante</th><th class="pb-2 pl-6 font-bold text-amber">La traslada a la máquina</th></tr>
+        </thead>
+        <tbody class="text-body">
+          <tr class="border-t border-white/20"><td class="py-2">Señalar la premisa más débil de su argumento</td><td class="py-2 pl-6">Pedir el argumento completo</td></tr>
+          <tr class="border-t border-white/20"><td class="py-2">Comparar después de intentarlo</td><td class="py-2 pl-6">Recibir la solución desde el inicio</td></tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-slide leading-snug text-body">En un curso de comunicación, el docente puede pedir un titular hecho con asistencia y luego, <strong class="text-fg">sin el sistema</strong>, justificar por qué el verbo elegido representa la fuente. Si falla, sabe qué practicar.</p>
+    </div>
+  </div>
+</Slide>

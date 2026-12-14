@@ -1,0 +1,52 @@
+---
+import { ChartNoAxesColumn, GraduationCap, Users } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+import Fila from "../../components/Fila.astro";
+import { col, ico } from "../../ui";
+
+const barras = [
+  { grupo: "Asistente general (GPT-4)", practica: 48, prueba: -17 },
+  { grupo: "Tutor guiado", practica: 127, prueba: null },
+];
+---
+
+<Slide bloque="Transformación del conocimiento" icono={GraduationCap} seccion="5.1 Aprendizaje con asistencia" titulo="Practicar con el asistente no es aprender" fuente="Monografía, apartado 5.1 y Figuras 2 y 3; Bastani et al. (2025)">
+  <div class="grid items-center gap-x-12 gap-y-6 min-[900px]:grid-cols-[1fr_1.35fr]">
+    <div>
+      <h3 class={col}><Users class={ico} />El experimento</h3>
+      <p class="mt-2 text-slide leading-snug text-body">Cerca de <strong class="text-fg">mil alumnos de secundaria</strong> en Turquía practicaron matemáticas en tres condiciones. Al final, todos rindieron una prueba sin ayuda.</p>
+      <dl class="mt-2">
+        <Fila etiqueta="Grupo base" ancho="7.5rem">Recursos habituales</Fila>
+        <Fila etiqueta="Asistente" ancho="7.5rem">Asistente general basado en GPT-4</Fila>
+        <Fila etiqueta="Tutor" ancho="7.5rem">Pautas diseñadas con profesores para hacer razonar</Fila>
+      </dl>
+      <p class="mt-3 text-slide leading-snug text-body">El asistente acumuló <strong class="text-fg">errores lógicos</strong> en varios problemas. Quien aprende no sabe dónde buscarlos.</p>
+    </div>
+    <figure>
+      <figcaption class={col}><ChartNoAxesColumn class={ico} />Diferencia frente al grupo base</figcaption>
+      <div class="mt-4 grid grid-cols-[auto_1fr] items-center gap-x-5 gap-y-3">
+        {["Durante la práctica", "Prueba sin ayuda"].map((momento, m) => (
+          <>
+            <p class="col-span-full mt-2 text-meta font-bold tracking-[0.12em] text-fg uppercase">{momento}</p>
+            {barras.map((b, i) => {
+              const v = m === 0 ? b.practica : b.prueba;
+              return (
+                <>
+                  <p class="text-slide text-body">{b.grupo}</p>
+                  <div class="grid grid-cols-[1fr_4fr] items-center">
+                    <div class="flex justify-end">{v !== null && v < 0 && <span class="h-[clamp(1.5rem,4.5vh,2.5rem)] origin-right animate-draw bg-amber motion-reduce:animate-none" style={`width:${(-v / 30) * 100}%;animation-delay:${600 + i * 150}ms`} />}</div>
+                    <div class="flex items-center gap-3 border-l-2 border-white/60">
+                      {v !== null && v > 0 && <span class="h-[clamp(1.5rem,4.5vh,2.5rem)] origin-left animate-draw bg-sky motion-reduce:animate-none" style={`width:${(v / 127) * 70}%;animation-delay:${300 + i * 150}ms`} />}
+                      <span class:list={["font-display font-extrabold", v === null ? "pl-3 text-slide text-sky" : v < 0 ? "text-lead text-amber" : "text-lead text-sky"]}>{v === null ? "perjuicio mitigado" : `${v > 0 ? "+" : "−"}${Math.abs(v)} %`}</span>
+                    </div>
+                  </div>
+                </>
+              );
+            })}
+          </>
+        ))}
+      </div>
+      <p class="mt-4 text-meta leading-snug text-body">Diferencias relativas entre grupos, no puntos sumados a la nota de cada alumno.</p>
+    </figure>
+  </div>
+</Slide>

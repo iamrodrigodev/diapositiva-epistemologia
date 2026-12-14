@@ -1,0 +1,38 @@
+---
+import { BookOpen, ScanFace, Scale } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+import Fila from "../../components/Fila.astro";
+import { col, ico } from "../../ui";
+
+const funciones = [
+  { nombre: "Describir", ejemplo: "Resumir los préstamos del semestre anterior", prueba: "Fidelidad del registro", ia: true },
+  { nombre: "Explicar", ejemplo: "Buscar la causa: ¿cambió la bibliografía o faltan ejemplares en otra sede?", prueba: "Descartar causas rivales", ia: false },
+  { nombre: "Predecir", ejemplo: "Anticipar los préstamos del semestre siguiente", prueba: "Error con datos nuevos", ia: true },
+  { nombre: "Controlar", ejemplo: "Comprar ejemplares con esa base", prueba: "Lo que ocurre al actuar", ia: true },
+];
+---
+
+<Slide bloque="La IA como tecnología" icono={Scale} seccion="4.3 Funciones de la ciencia" titulo="Describe y predice bien; rara vez explica" fuente="Monografía, apartado 4.3; Bunge (s. f.), pp. 30 y 31" imagen={{ src: "/img/rostros.webp", alt: "Dos rostros comparados con un medidor de umbral" }}>
+  <div class="grid gap-y-pila">
+    <div>
+      <h3 class={col}><BookOpen class={ico} />Ejemplo: la biblioteca en época de exámenes</h3>
+      <ol class="mt-3 grid grid-cols-4 gap-x-6">
+        {funciones.map((f) => (
+          <li class:list={["animate-rise border-t-4 pt-3 [animation-delay:calc(200ms+sibling-index()*90ms)] motion-reduce:animate-none", f.ia ? "border-sky" : "border-amber border-dashed"]}>
+            <p class="font-display text-lead font-extrabold text-fg">{f.nombre}</p>
+            <p class="mt-1 text-slide leading-snug text-body">{f.ejemplo}</p>
+            <p class:list={["mt-2 text-meta font-bold", f.ia ? "text-sky" : "text-amber"]}>{f.ia ? "La IA ayuda" : "Rara vez lo logra"}. Se prueba por: {f.prueba.toLowerCase()}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="grid items-start gap-x-6 border-t-2 border-white/20 pt-pila min-[900px]:grid-cols-[auto_1fr_1fr]">
+      <h3 class={col}><ScanFace class={ico} />Reconocimiento facial</h3>
+      <dl class="contents">
+        <Fila etiqueta="Falso positivo" ancho="8.5rem">Junta a dos personas distintas.</Fila>
+        <Fila etiqueta="Falso negativo" ancho="8.5rem">Separa dos fotos de la misma persona.</Fila>
+      </dl>
+      <p class="mt-2 text-slide leading-snug text-body min-[900px]:col-span-2 min-[900px]:col-start-2">Si decide a quién se detiene, un falso positivo es una <strong class="text-fg">acusación contra un inocente</strong>.</p>
+    </div>
+  </div>
+</Slide>

@@ -1,12 +1,13 @@
 ---
 import { kicker, rise } from "../ui";
-// Marco común de toda diapositiva de contenido: icono y sección, orador, título, cuerpo y fuente.
-const { bloque, seccion, titulo, fuente, icono: Icono } = Astro.props;
+// Marco común de toda diapositiva de contenido: icono y sección, título, imagen opcional a la derecha del título, cuerpo y fuente.
+const { bloque, seccion, titulo, fuente, icono: Icono, imagen } = Astro.props;
 ---
 
-<section data-slide data-bloque={bloque} hidden class="mx-auto grid h-full w-full max-w-360 grid-rows-[auto_auto_1fr_auto] gap-y-[clamp(0.5rem,2.2vh,1.5rem)] px-[clamp(1rem,4vw,4rem)] py-[clamp(0.75rem,2.5vh,2rem)]">
-  <p class:list={[kicker, "flex items-center gap-2"]}>{Icono && <Icono class="size-5" aria-hidden="true" />}{seccion}</p>
-  <h2 class:list={[rise, "max-w-[42ch] font-display text-head leading-[1.02] font-extrabold tracking-[-0.035em] text-balance"]} style="--i:0">{titulo}</h2>
-  <div class:list={[rise, "grid min-h-0 content-center"]} style="--i:1"><slot /></div>
-  <p class="justify-self-end text-meta text-muted">{fuente}</p>
+<section data-slide data-bloque={bloque} hidden class="mx-auto grid h-full w-full max-w-360 grid-cols-[1fr_auto] grid-rows-[auto_auto_1fr_auto] gap-x-8 gap-y-[clamp(0.5rem,2.2vh,1.5rem)] px-[clamp(1rem,4vw,4rem)] py-[clamp(0.75rem,2.5vh,2rem)]">
+  <p class:list={[kicker, "col-start-1 flex items-center gap-2"]}>{Icono && <Icono class="size-5" aria-hidden="true" />}{seccion}</p>
+  <h2 class:list={[rise, "col-start-1 max-w-[42ch] font-display text-head leading-[1.02] font-extrabold tracking-[-0.035em] text-balance"]} style="--i:0">{titulo}</h2>
+  {imagen && <img src={imagen.src} alt={imagen.alt} width="960" height="720" class="col-start-2 row-span-2 row-start-1 h-[clamp(6rem,17vh,10rem)] w-auto animate-rise self-center [animation-delay:250ms] max-[900px]:hidden motion-reduce:animate-none" />}
+  <div class:list={[rise, "col-span-full grid min-h-0 content-center"]} style="--i:1"><slot /></div>
+  <p class="col-span-full justify-self-end text-meta text-muted">{fuente}</p>
 </section>

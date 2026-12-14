@@ -1,0 +1,40 @@
+---
+import { Cpu, GraduationCap, HeartPulse, Landmark, MessagesSquare, ShoppingCart, Target, UserCheck } from "@lucide/astro";
+import Slide from "../../components/Slide.astro";
+import { col, ico } from "../../ui";
+
+const ambitos = [
+  { nombre: "Salud", uso: "Leer imágenes médicas y priorizar pacientes", icono: HeartPulse },
+  { nombre: "Finanzas", uso: "Detectar fraudes y evaluar el riesgo de crédito", icono: Landmark },
+  { nombre: "Educación", uso: "Tutorías y retroalimentación inmediata", icono: GraduationCap },
+  { nombre: "Comercio", uso: "Recomendar productos y pronosticar la demanda", icono: ShoppingCart },
+  { nombre: "Comunicaciones", uso: "Transcribir, traducir y generar borradores", icono: MessagesSquare },
+];
+---
+
+<Slide bloque="Problema y necesidad" icono={Target} seccion="3.1 a 3.3 Problema y necesidad" titulo="El problema técnico no es la necesidad" fuente="Monografía, apartados 3.1 a 3.3; D.S. N.º 115-2025-PCM, art. 24.1" imagen={{ src: "/img/necesidad.webp", alt: "Dos mensajes iguales que deben ir a mostradores distintos" }}>
+  <div class="grid gap-y-pila">
+    <div class="grid gap-x-12 gap-y-4 min-[900px]:grid-cols-2">
+      <div>
+        <h3 class={col}><Cpu class={ico} />El problema técnico</h3>
+        <p class="mt-2 text-slide leading-snug text-body">Procesar más información de la que alguien puede leer a tiempo: un banco recibe <strong class="text-fg">millones de transacciones al día</strong>; una empresa, cientos de reclamos escritos de formas distintas.</p>
+      </div>
+      <div>
+        <h3 class={col}><UserCheck class={ico} />La necesidad</h3>
+        <p class="mt-2 text-slide leading-snug text-body">Información manejable para <strong class="text-fg">decidir</strong>. Dos clientes escriben «todavía no llega»: uno espera un pedido y otro un reintegro. Si ambos van al mismo equipo como «demora», la devolución se retrasa.</p>
+      </div>
+    </div>
+    <div class="border-t-2 border-white/20 pt-pila">
+      <ul class="grid grid-cols-5 gap-x-6">
+        {ambitos.map(({ nombre, uso, icono: Icono }) => (
+          <li class="animate-rise [animation-delay:calc(250ms+sibling-index()*80ms)] motion-reduce:animate-none">
+            <Icono class="size-7 text-amber" aria-hidden="true" />
+            <p class="mt-2 font-display text-slide font-extrabold text-amber">{nombre}</p>
+            <p class="mt-1 text-meta leading-snug text-body">{uso}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-3 text-slide leading-snug text-body">En todos, la IA entrega una predicción, una clasificación o un borrador, y <strong class="text-fg">alguien debe poder comprobarlo</strong>. El reglamento peruano califica de riesgo alto la evaluación crediticia y el acceso a la salud.</p>
+    </div>
+  </div>
+</Slide>

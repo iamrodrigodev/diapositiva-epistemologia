@@ -1,141 +1,41 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Portada from "../components/Portada.astro";
-import Slide from "../components/Slide.astro";
-import Fila from "../components/Fila.astro";
-import Linea from "../components/Linea.astro";
-import Chat from "../components/Chat.astro";
-import Tradicion from "../components/Tradicion.astro";
-import { Binary, BookOpen, Bot, Brain, ChartLine, Cpu, EyeOff, Languages, Layers, Lightbulb, ListChecks, MessagesSquare, Network, Route, Sigma, Sparkles, Target, Users } from "@lucide/astro";
-
-const hitos = [
-  { anio: "1943", texto: "McCulloch y Pitts proponen un modelo matemático de la neurona", icono: Brain },
-  { anio: "1950", texto: "Turing propone el juego de la imitación", icono: Bot, foto: "/img/turing.jpg", alt: "Alan Turing" },
-  { anio: "1956", texto: "Dartmouth: nace la «IA»", icono: Users },
-  { anio: "1970–1980", texto: "Sistemas expertos basados en reglas", icono: ListChecks },
-  { anio: "2012", texto: "Auge del aprendizaje profundo", icono: Network },
-  { anio: "2017", texto: "Aparece la arquitectura Transformer", icono: Layers },
-  { anio: "2022", texto: "30 de noviembre: ChatGPT abre la IA al público", icono: MessagesSquare, foto: "/img/chatgpt.svg", alt: "Logo de ChatGPT" },
-];
-const dartmouth = [
-  { nombre: "McCarthy", foto: "/img/mccarthy.jpg" },
-  { nombre: "Minsky", foto: "/img/minsky.jpg" },
-  { nombre: "Shannon", foto: "/img/shannon.jpg" },
-];
-const ciencias = [
-  { nombre: "Lógica", aporte: "Expresar reglas y derivar conclusiones", icono: Binary },
-  { nombre: "Matemáticas", aporte: "Teoría de la computación y probabilidad", icono: Sigma },
-  { nombre: "Informática", aporte: "Ejecutar reglas en máquinas reales", icono: Cpu },
-  { nombre: "Estadística", aporte: "Estimar relaciones y medir el error", icono: ChartLine },
-  { nombre: "Neurociencia", aporte: "Neuronas artificiales y aprendizaje", icono: Brain },
-  { nombre: "Lingüística", aporte: "Tratar el lenguaje humano", icono: Languages },
-  { nombre: "Filosofía", aporte: "Preguntar qué significa pensar", icono: BookOpen },
-];
-const col = "flex items-center gap-2 text-meta font-bold tracking-[0.2em] text-amber uppercase";
-const ico = "size-5";
+import Indice from "../slides/rodrigo/02-Indice.astro";
+import Introduccion from "../slides/rodrigo/03-Introduccion.astro";
+import LineaDeTiempo from "../slides/rodrigo/04-LineaDeTiempo.astro";
+import Ciencias from "../slides/rodrigo/05-Ciencias.astro";
+import IaGenerativa from "../slides/rodrigo/06-IaGenerativa.astro";
+import ProblemaYNecesidad from "../slides/adriana/07-ProblemaYNecesidad.astro";
+import Tecnologia from "../slides/adriana/08-Tecnologia.astro";
+import FuncionesDeLaCiencia from "../slides/adriana/09-FuncionesDeLaCiencia.astro";
+import Experimento from "../slides/adriana/10-Experimento.astro";
+import Autonomia from "../slides/adriana/11-Autonomia.astro";
+import TrabajoYComunicacion from "../slides/alisson/12-TrabajoYComunicacion.astro";
+import CambiosCulturales from "../slides/alisson/13-CambiosCulturales.astro";
+import MarcosLegales from "../slides/alisson/14-MarcosLegales.astro";
+import Propuestas from "../slides/alisson/15-Propuestas.astro";
+import Conclusiones from "../slides/alisson/16-Conclusiones.astro";
 ---
 
+<!-- El orden de las diapositivas es el de esta lista. Cada una vive en src/slides/<expositor>/. -->
 <Layout bloque="Portada">
   <Portada />
-
-  <Slide bloque="Introducción" icono={Target} seccion="1.1 a 1.4 Introducción" titulo="Producir una respuesta se volvió fácil; verificarla sigue siendo difícil" fuente="Monografía, apartados 1.1 a 1.4">
-    <div class="grid gap-x-10 gap-y-4 min-[900px]:grid-cols-3">
-      <div>
-        <h3 class={col}><EyeOff class={ico} />El problema</h3>
-        <dl class="mt-2">
-          <Fila etiqueta="1" ancho="1.5rem">Aprende patrones: da la respuesta más probable, no una demostrada.</Fila>
-          <Fila etiqueta="2" ancho="1.5rem">No se ve cómo llegó a su respuesta.</Fila>
-          <Fila etiqueta="3" ancho="1.5rem">Se puede usar sin saber nada del tema.</Fila>
-        </dl>
-      </div>
-      <div>
-        <h3 class={col}><Lightbulb class={ico} />Por qué importa</h3>
-        <dl class="mt-2">
-          <Fila etiqueta="Teórica" ancho="5.5rem">¿Se puede confiar en una fuente que no responde por lo que afirma?</Fila>
-          <Fila etiqueta="Práctica" ancho="5.5rem">Ya se usa para leer, resumir y redactar.</Fila>
-          <Fila etiqueta="Social" ancho="5.5rem">La Ley N.º 31814 y su reglamento clasifican los usos por riesgo.</Fila>
-        </dl>
-      </div>
-      <div>
-        <h3 class={col}><Route class={ico} />Cómo lo recorremos</h3>
-        <dl class="mt-2">
-          <Fila etiqueta="1" ancho="1.5rem">Origen y evolución</Fila>
-          <Fila etiqueta="2" ancho="1.5rem">Problema y necesidad</Fila>
-          <Fila etiqueta="3" ancho="1.5rem">Tecnología y funciones de la ciencia</Fila>
-          <Fila etiqueta="4" ancho="1.5rem">Aprendizaje, trabajo y comunicación</Fila>
-          <Fila etiqueta="5" ancho="1.5rem">Regulación y supervisión humana</Fila>
-        </dl>
-      </div>
-    </div>
-  </Slide>
-
-  <Slide bloque="Origen científico" icono={Route} seccion="2.1, 2.2 y 2.5 Origen científico" titulo="Del modelo de neurona de 1943 a ChatGPT en 2022" fuente="Figura 1 de la monografía; Russell y Norvig (2021). Fotos: Wikimedia Commons">
-    <Linea hitos={hitos} />
-    <div class="mt-[clamp(0.75rem,3vh,2rem)] grid items-center gap-x-8 gap-y-4 border-t-2 border-white/20 pt-[clamp(0.75rem,3vh,2rem)] min-[900px]:grid-cols-[auto_1fr_auto]">
-      <img src="/img/dartmouth-1955.png" width="600" height="291" alt="Portada de la propuesta de Dartmouth, 31 de agosto de 1955" class="h-[clamp(4.5rem,14vh,8.5rem)] w-auto -rotate-2 animate-rise rounded-sm shadow-[0_10px_30px_#0006] ring-1 ring-white/40 [animation-delay:900ms] motion-reduce:animate-none" />
-      <p class="text-slide leading-snug text-body">La expresión <strong class="text-fg">«inteligencia artificial»</strong> se acuñó en esta propuesta, redactada en 1955 por McCarthy, Minsky, Rochester y Shannon.</p>
-      <ul class="flex gap-5">
-        {dartmouth.map((p, i) => (
-          <li class="flex animate-pop flex-col items-center gap-1.5 motion-reduce:animate-none" style={`animation-delay:${1000 + i * 120}ms`}>
-            <img src={p.foto} alt={p.nombre} width="320" height="320" class="size-[clamp(3.25rem,10vh,5.5rem)] rounded-full object-cover ring-2 ring-amber grayscale" />
-            <span class="text-meta font-semibold text-fg">{p.nombre}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </Slide>
-
-  <Slide bloque="Origen científico" icono={Lightbulb} seccion="2.3 y 2.4 Origen científico" titulo="Siete ciencias y dos formas de construir IA" fuente="Monografía, apartados 2.3 y 2.4">
-    <div class="grid gap-y-[clamp(1.25rem,5vh,3rem)]">
-      <ul class="grid grid-cols-7 gap-x-5">
-        {ciencias.map(({ nombre, aporte, icono: Icono }) => (
-          <li class="animate-rise [animation-delay:calc(150ms+sibling-index()*80ms)] motion-reduce:animate-none">
-            <Icono class="size-7 text-amber" aria-hidden="true" />
-            <p class="mt-2 font-display text-slide font-extrabold text-amber">{nombre}</p>
-            <p class="mt-1 text-meta leading-snug text-body">{aporte}</p>
-          </li>
-        ))}
-      </ul>
-      <div class="grid gap-x-12 gap-y-4 border-t-2 border-white/20 pt-[clamp(1rem,4vh,2.5rem)] min-[900px]:grid-cols-2">
-        <div class="flex items-start gap-4">
-          <Tradicion tipo="reglas" />
-          <div>
-            <h3 class={col}>Conocimiento escrito por personas</h3>
-            <p class="mt-1 text-slide leading-snug text-body">Heredero de la lógica. Una tienda pide «cuando queden cinco unidades». Los sistemas expertos fallaban ante lo imprevisto.</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-4">
-          <Tradicion tipo="datos" />
-          <div>
-            <h3 class={col}>Patrones aprendidos de datos</h3>
-            <p class="mt-1 text-slide leading-snug text-body">Heredero de la estadística. La tienda estima la demanda de la semana siguiente a partir de sus ventas, con un margen de error.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </Slide>
-
-  <Slide bloque="Origen científico" icono={Sparkles} seccion="2.4 y 2.5 Origen científico" titulo="En 2022 cambió el acceso, no la disciplina" fuente="Monografía, apartados 2.4 y 2.5">
-    <div class="grid items-center gap-x-12 gap-y-4 min-[900px]:grid-cols-[minmax(0,0.8fr)_1fr]">
-      <div class="max-[900px]:hidden"><Chat /></div>
-      <div class="flex flex-col gap-6">
-      <div>
-        <h3 class={col}><Sparkles class={ico} />Qué cambió</h3>
-        <dl class="mt-2">
-          <Fila etiqueta="2017" ancho="4.5rem">El Transformer procesa una secuencia atendiendo a la relación de cada palabra con todas las demás.</Fila>
-          <Fila etiqueta="2022" ancho="4.5rem">ChatGPT responde en diálogo: se puede pedir otra explicación o un ejemplo distinto.</Fila>
-        </dl>
-      </div>
-      <div>
-        <h3 class={col}><EyeOff class={ico} />Qué no dice</h3>
-        <dl class="mt-2">
-          <Fila etiqueta="Anuncios" ancho="6rem">Prueban qué ofrecía cada empresa y cuándo, no si sirve para enseñar, verificar o decidir.</Fila>
-          <Fila etiqueta="Acceso" ancho="6rem">Importan el idioma, el precio, la conectividad y el equipo propio. En el Perú reproduce el acceso desigual a internet.</Fila>
-        </dl>
-      </div>
-      </div>
-    </div>
-  </Slide>
+  <Indice />
+  <Introduccion />
+  <LineaDeTiempo />
+  <Ciencias />
+  <IaGenerativa />
+  <ProblemaYNecesidad />
+  <Tecnologia />
+  <FuncionesDeLaCiencia />
+  <Experimento />
+  <Autonomia />
+  <TrabajoYComunicacion />
+  <CambiosCulturales />
+  <MarcosLegales />
+  <Propuestas />
+  <Conclusiones />
 </Layout>
 <script src="../scripts/ia.ts"></script>
 <script src="../scripts/red.ts"></script>
