@@ -3,22 +3,22 @@ import { FileCheck, ScanFace, GraduationCap, ListChecks, Tag, UserRoundSearch } 
 import Slide from "../../components/Slide.astro";
 
 const propuestas = [
-  { titulo: "Revisión humana a pedido", falta: "Falta un procedimiento para pedir revisión", propuesta: "En empleo, crédito, salud o educación, pedir que alguien con facultad para cambiar la decisión la revise en un plazo máximo", icono: UserRoundSearch },
-  { titulo: "La biometría no basta como prueba", falta: "Admite excepciones a la biometría en tiempo real", propuesta: "Ninguna detención o sanción se basa solo en una coincidencia de reconocimiento facial", icono: ScanFace },
-  { titulo: "Etiquetar lo generado", falta: "No exige identificar lo generado con IA", propuesta: "Etiqueta obligatoria cuando circule en nombre de una institución", icono: Tag },
-  { titulo: "Auditar sesgos en selección", falta: "No exige comprobar si discrimina", propuesta: "Revisión anual del trato a grupos protegidos y resumen público", icono: FileCheck },
-  { titulo: "IA en la evaluación universitaria", falta: "Faltan criterios específicos para la evaluación universitaria", propuesta: "Reservar una parte de la evaluación para el trabajo individual sin asistencia y declarar cómo se usó la IA", icono: GraduationCap },
+  { titulo: "Solicitar una revisión humana", pregunta: "¿Qué puede hacer un postulante descartado?", propuesta: "Dar al afectado acceso a un revisor con plazo definido y autoridad para cambiar la decisión.", icono: UserRoundSearch },
+  { titulo: "Exigir pruebas adicionales", pregunta: "¿Basta una coincidencia facial?", propuesta: "Corroborar la identidad antes de detener o sancionar a una persona.", icono: ScanFace },
+  { titulo: "Etiquetar el contenido", pregunta: "¿Cómo sabe el público que se usó IA?", propuesta: "Identificar los textos, imágenes y audios que una institución genere con IA.", icono: Tag },
+  { titulo: "Auditar la contratación", pregunta: "¿Quién comprueba si hay discriminación?", propuesta: "Revisar anualmente el trato a grupos protegidos y publicar un resumen.", icono: FileCheck },
+  { titulo: "Evaluar la autonomía", pregunta: "¿Qué puede hacer el estudiante por su cuenta?", propuesta: "Reservar parte de la evaluación universitaria para trabajo sin asistencia y declarar el uso de IA.", icono: GraduationCap },
 ];
 ---
 
 <Slide bloque="Regulación en el Perú" icono={ListChecks} seccion="6.3 Propuestas de regulación" titulo="Cinco propuestas del grupo" fuente="Monografía, apartado 6.3; D.S. N.º 115-2025-PCM, arts. 23 a 31">
   <ol class="grid gap-y-[clamp(0.3rem,0.8vh,0.65rem)]">
-    {propuestas.map(({ titulo, falta, propuesta, icono: Icono }, i) => (
+    {propuestas.map(({ titulo, pregunta, propuesta, icono: Icono }, i) => (
       <li class:list={["grid animate-rise grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3 gap-y-2 rounded-lg px-3 py-[clamp(0.3rem,0.85vh,0.65rem)] [animation-delay:calc(200ms+sibling-index()*90ms)] min-[720px]:grid-cols-[2rem_minmax(0,1fr)_minmax(0,1.5fr)] min-[720px]:items-center min-[720px]:gap-x-6 motion-reduce:animate-none", i === 0 ? "bg-bar/55 ring-1 ring-amber/60" : "border-t border-white/20"]}>
         <span class="grid size-8 place-items-center rounded-full bg-amber font-display text-slide font-extrabold text-bar">{i + 1}</span>
         <div>
           <p class="flex items-center gap-2 font-display text-slide leading-snug font-extrabold text-fg"><Icono class="size-5 shrink-0 text-amber" aria-hidden="true" />{titulo}</p>
-          <p class="mt-0.5 text-meta leading-snug text-muted">{falta}</p>
+          <p class="mt-0.5 text-meta leading-snug text-muted">{pregunta}</p>
         </div>
         <p class="col-start-2 text-slide leading-snug text-body min-[720px]:col-start-3"><span class="sr-only">Proponemos: </span>{propuesta}</p>
       </li>

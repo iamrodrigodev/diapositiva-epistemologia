@@ -12,20 +12,20 @@ const ambitos = [
 ];
 ---
 
-<Slide bloque="Problema y necesidad" icono={Target} seccion="3.1 a 3.3 Problema y necesidad" titulo="El problema técnico no es la necesidad" fuente="Monografía, apartados 3.1 a 3.3; D.S. N.º 115-2025-PCM, art. 24.1" imagen={{ src: "/img/necesidad.webp", alt: "Dos mensajes iguales que deben ir a mostradores distintos" }}>
+<Slide bloque="Problema y necesidad" icono={Target} seccion="3.1 a 3.3 Problema y necesidad" titulo="Dos clientes escriben «Todavía no llega»" fuente="Monografía, apartados 3.1 a 3.3" imagen={{ src: "/img/necesidad.webp", alt: "Dos mensajes iguales que deben ir a mostradores distintos" }}>
   <div class="grid gap-y-pila">
-    <div class="grid gap-x-12 gap-y-4 min-[900px]:grid-cols-2">
+    <div class="grid gap-x-12 gap-y-4 min-[780px]:grid-cols-2">
       <div>
-        <h3 class={col}><Cpu class={ico} />El problema técnico</h3>
-        <p class="mt-2 text-slide leading-snug text-body">Procesar más información de la que alguien puede leer a tiempo: un banco recibe <strong class="text-fg">millones de transacciones al día</strong>; una empresa, cientos de reclamos escritos de formas distintas.</p>
+        <h3 class={col}><Cpu class={ico} />Clasificar los mensajes</h3>
+        <p class="mt-2 text-slide leading-snug text-body">La IA puede ordenar cientos de reclamos a la vez. A estos dos les asigna la misma etiqueta de <strong class="text-fg">demora</strong>.</p>
       </div>
       <div>
-        <h3 class={col}><UserCheck class={ico} />La necesidad</h3>
-        <p class="mt-2 text-slide leading-snug text-body">Información manejable para <strong class="text-fg">decidir</strong>. Dos clientes escriben «todavía no llega»: uno espera un pedido y otro un reintegro. Si ambos van al mismo equipo como «demora», la devolución se retrasa.</p>
+        <h3 class={col}><UserCheck class={ico} />Resolver cada caso</h3>
+        <p class="mt-2 text-slide leading-snug text-body">Uno espera un <strong class="text-fg">pedido</strong> y otro un <strong class="text-fg">reintegro</strong>. Para enviarlos al equipo correcto, hay que saber qué espera cada uno.</p>
       </div>
     </div>
     <div class="border-t-2 border-white/20 pt-pila">
-      <ul class="grid gap-x-6 gap-y-4 min-[420px]:grid-cols-2 min-[900px]:grid-cols-5">
+      <ul class="grid gap-x-6 gap-y-4 min-[420px]:grid-cols-2 min-[780px]:grid-cols-5 min-[780px]:max-[900px]:gap-x-2">
         {ambitos.map(({ nombre, uso, icono: Icono }) => (
           <li class="animate-rise [animation-delay:calc(250ms+sibling-index()*80ms)] motion-reduce:animate-none">
             <Icono class="size-7 text-amber" aria-hidden="true" />
@@ -34,7 +34,7 @@ const ambitos = [
           </li>
         ))}
       </ul>
-      <p class="mt-3 text-slide leading-snug text-body">En todos, la IA entrega una predicción, una clasificación o un borrador, y <strong class="text-fg">alguien debe poder comprobarlo</strong>. El reglamento peruano califica de riesgo alto la evaluación crediticia y el acceso a la salud.</p>
+      <p class="mt-3 text-slide leading-snug text-body">En cada caso, <strong class="text-fg">¿quién comprueba el resultado</strong> antes de tomar una decisión?</p>
     </div>
   </div>
 </Slide>

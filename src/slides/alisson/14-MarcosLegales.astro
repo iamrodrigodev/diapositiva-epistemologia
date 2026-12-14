@@ -4,19 +4,19 @@ import Slide from "../../components/Slide.astro";
 import { col, ico } from "../../ui";
 
 const niveles = [
-  { nombre: "Indebido", regla: "Prohibido", ejemplo: "Identificación biométrica en tiempo real para categorizar personas en espacios públicos, con excepciones (art. 23.1)", icono: Ban, color: "text-[#ffb5b5]" },
-  { nombre: "Riesgo alto", regla: "Permitido con condiciones", ejemplo: "Evaluación de niños y adolescentes, empleo, crédito y acceso a salud (art. 24.1). Requiere supervisión humana de las decisiones (art. 31.4)", icono: TriangleAlert, color: "text-amber" },
-  { nombre: "Aceptable", regla: "Permitido", ejemplo: "El resto de usos (art. 22)", icono: CircleCheck, color: "text-sky" },
+  { nombre: "Indebido", regla: "Prohibido", ejemplo: "Usar biometría en tiempo real para categorizar personas en espacios públicos, salvo excepciones.", icono: Ban, color: "text-[#ffb5b5]" },
+  { nombre: "Riesgo alto", regla: "Permitido con condiciones", ejemplo: "Evaluar a niños y adolescentes, seleccionar personal, evaluar créditos o decidir el acceso a servicios de salud. Exige supervisión humana.", icono: TriangleAlert, color: "text-amber" },
+  { nombre: "Aceptable", regla: "Permitido", ejemplo: "Los demás usos.", icono: CircleCheck, color: "text-sky" },
 ];
 const comparacion = [
   { aspecto: "Norma", peru: "Ley N.º 31814 y su reglamento de 2025", ue: "Reglamento (UE) 2024/1689" },
   { aspecto: "Propósito", peru: "Promover el uso de la IA", ue: "Armonizar el mercado y proteger derechos" },
-  { aspecto: "Sanción", peru: "Sin régimen propio. Remite a la Ley N.º 29733 y a la responsabilidad de funcionarios (arts. 26.2 y 34)", ue: "Hasta 35 millones de euros o el 7 % del volumen de negocio mundial para las infracciones más graves (art. 99)" },
+  { aspecto: "Sanción", peru: "Sin régimen propio. Remite a la Ley N.º 29733 y a la responsabilidad de funcionarios.", ue: "En los casos más graves, hasta 35 millones de euros o el 7 % de la facturación mundial." },
 ];
 ---
 
-<Slide bloque="Regulación en el Perú" icono={Landmark} seccion="6.1 y 6.2 Marcos peruano y europeo" titulo="Riesgos y sanciones en Perú y la UE" fuente="Monografía, apartados 6.1 y 6.2; D.S. N.º 115-2025-PCM (2025); Reglamento (UE) 2024/1689" imagen={{ src: "/img/regulacion.webp", alt: "Una pirámide de tres niveles de riesgo junto a una balanza" }}>
-  <div class="grid gap-x-12 gap-y-6 min-[900px]:grid-cols-[1fr_1.3fr]">
+<Slide bloque="Regulación en el Perú" icono={Landmark} seccion="6.1 y 6.2 Marcos peruano y europeo" titulo="Riesgos y sanciones en Perú y la UE" fuente="Monografía, §§ 6.1 y 6.2 · D.S. N.º 115-2025-PCM, arts. 22–24, 26, 31 y 34 · Reglamento (UE) 2024/1689, arts. 1 y 99" imagen={{ src: "/img/regulacion.webp", alt: "Una pirámide de tres niveles de riesgo junto a una balanza" }}>
+  <div class="grid gap-x-12 gap-y-6 min-[780px]:grid-cols-[1fr_1.3fr] min-[780px]:max-[900px]:gap-x-4">
     <div>
       <h3 class={col}><TriangleAlert class={ico} />Tres niveles en el Perú</h3>
       <ul class="mt-2 grid gap-y-[clamp(0.35rem,1.15vh,0.75rem)]">
@@ -35,7 +35,7 @@ const comparacion = [
       <h3 class={col}><Scale class={ico} />Perú frente a la Unión Europea</h3>
       <table class="mt-2 w-full table-fixed text-left text-slide leading-snug">
         <thead class="text-meta tracking-[0.12em] uppercase">
-          <tr><th scope="col" class="w-1/4 pb-2 min-[800px]:w-[18%]"><span class="sr-only">Aspecto</span></th><th scope="col" class="pb-2 font-bold text-amber">Perú</th><th scope="col" class="pb-2 pl-2 font-bold text-sky min-[500px]:pl-5">Unión Europea</th></tr>
+          <tr><th scope="col" class="w-1/4 pb-2 min-[1000px]:w-[18%]"><span class="sr-only">Aspecto</span></th><th scope="col" class="pb-2 font-bold text-amber">Perú</th><th scope="col" class="pb-2 pl-2 font-bold text-sky min-[500px]:pl-5">Unión Europea</th></tr>
         </thead>
         <tbody class="text-body">
           {comparacion.map((c) => (

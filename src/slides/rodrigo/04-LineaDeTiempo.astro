@@ -4,7 +4,7 @@ import Slide from "../../components/Slide.astro";
 import Linea from "../../components/Linea.astro";
 
 const hitos = [
-  { anio: "1943", texto: "McCulloch y Pitts modelan una neurona que se activa al superar un umbral", icono: Brain },
+  { anio: "1943", texto: "McCulloch y Pitts modelan una neurona con umbral de activación", icono: Brain },
   { anio: "1950", texto: "Turing propone el juego de la imitación", icono: Bot, foto: "/img/turing.jpg", alt: "Alan Turing" },
   { anio: "1956", texto: "Dartmouth: nace la «IA»", icono: Users },
   { anio: "1970–1980", texto: "Sistemas expertos basados en reglas", icono: ListChecks },
@@ -21,7 +21,7 @@ const dartmouth = [
 
 <Slide bloque="Origen científico" icono={Route} seccion="2.1 y 2.2 Antecedentes y Dartmouth" titulo="Del modelo de neurona de 1943 a ChatGPT en 2022" fuente="Monografía, apartados 2.1 y 2.2 y Figura 1; Russell y Norvig (2021). Fotos: Wikimedia Commons">
   <Linea hitos={hitos} />
-  <div class="mt-pila grid items-center gap-x-8 gap-y-4 border-t-2 border-white/20 pt-pila min-[900px]:grid-cols-[auto_1fr_auto]">
+  <div class="mt-pila grid items-center gap-x-8 gap-y-4 border-t-2 border-white/20 pt-pila min-[780px]:grid-cols-[auto_1fr_auto] min-[780px]:max-[900px]:gap-x-4">
     <img src="/img/dartmouth-1955.png" width="600" height="291" alt="Portada de la propuesta de Dartmouth, 31 de agosto de 1955" class="h-[clamp(4.5rem,14vh,8.5rem)] w-auto -rotate-2 animate-rise rounded-sm shadow-[0_10px_30px_#0006] ring-1 ring-white/40 [animation-delay:900ms] motion-reduce:animate-none" />
     <p class="text-slide leading-snug text-body">La expresión <strong class="text-fg">«inteligencia artificial»</strong> se acuñó en esta propuesta, redactada en 1955 por McCarthy, Minsky, Rochester y Shannon.</p>
     <ul class="flex flex-wrap gap-5">

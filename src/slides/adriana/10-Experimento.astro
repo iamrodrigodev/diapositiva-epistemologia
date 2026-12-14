@@ -14,14 +14,14 @@ const porcentaje = (valor: number) => 100 * valor / (maximo - minimo);
 ---
 
 <Slide bloque="Transformación del conocimiento" icono={GraduationCap} seccion="5.1 Aprendizaje con asistencia" titulo="Rendir mejor en la práctica no garantiza aprender más" fuente="Monografía, apartado 5.1 y Figuras 2 y 3; Bastani et al. (2025)">
-  <div class="grid items-center gap-x-12 gap-y-6 min-[900px]:grid-cols-[1fr_1.35fr]">
+  <div class="grid items-center gap-x-12 gap-y-6 min-[780px]:grid-cols-[1fr_1.35fr] min-[780px]:max-[900px]:gap-x-5">
     <div>
       <h3 class={col}><Users class={ico} />El experimento</h3>
       <p class="mt-2 text-slide leading-snug text-body">Cerca de <strong class="text-fg">mil alumnos de secundaria</strong> en Turquía practicaron matemáticas en tres condiciones. Al final, todos rindieron una prueba sin ayuda.</p>
       <dl class="mt-2">
         <Fila etiqueta="Grupo base" ancho="7.5rem">Recursos habituales</Fila>
-        <Fila etiqueta="Asistente" ancho="7.5rem">Asistente general basado en GPT-4</Fila>
-        <Fila etiqueta="Tutor" ancho="7.5rem">Pautas diseñadas con profesores para hacer razonar</Fila>
+        <Fila etiqueta="Asistente" ancho="7.5rem">Asistente general con GPT-4</Fila>
+        <Fila etiqueta="Tutor" ancho="7.5rem">Pistas diseñadas con docentes para guiar el razonamiento</Fila>
       </dl>
       <p class="mt-3 text-slide leading-snug text-body">En los 57 problemas analizados, los <strong class="text-fg">errores lógicos</strong> del asistente fueron más frecuentes que los aritméticos.</p>
     </div>

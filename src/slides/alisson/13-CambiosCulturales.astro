@@ -13,7 +13,7 @@ const cambios = [
 
 <Slide bloque="Transformación del conocimiento" icono={Shuffle} seccion="5.5 Cambios culturales" titulo="El esfuerzo pasa de producir a verificar" fuente="Monografía, apartado 5.5" imagen={{ src: "/img/verificacion.webp", alt: "Un lápiz que escribe y una lupa grande que revisa la misma hoja" }}>
   <div class="grid gap-y-pila">
-    <ol class="grid gap-x-6 gap-y-4 min-[420px]:grid-cols-2 min-[900px]:grid-cols-5">
+    <ol class="grid gap-x-6 gap-y-4 min-[420px]:grid-cols-2 min-[780px]:grid-cols-5 min-[780px]:max-[900px]:gap-x-3">
       {cambios.map(({ nombre, antes, ahora, icono: Icono }) => (
         <li class="animate-rise [animation-delay:calc(200ms+sibling-index()*90ms)] motion-reduce:animate-none">
           <Icono class="size-7 text-amber" aria-hidden="true" />

@@ -5,10 +5,10 @@ const { hitos } = Astro.props as { hitos: { anio: string; texto: string; icono: 
 const motion = "motion-reduce:animate-none";
 ---
 
-<ol class:list={["relative grid gap-4 [--m:clamp(2.75rem,7.5vh,4.25rem)] min-[900px]:mt-[calc(var(--m)/2)] min-[900px]:grid-cols-(--columnas) min-[900px]:before:absolute min-[900px]:before:inset-x-0 min-[900px]:before:top-0 min-[900px]:before:h-0.5 min-[900px]:before:origin-left min-[900px]:before:animate-draw min-[900px]:before:bg-white/35 motion-reduce:before:animate-none"]} style={`--columnas:repeat(${hitos.length},minmax(0,1fr))`}>
+<ol class:list={["relative grid gap-4 min-[780px]:max-[900px]:gap-2 [--m:clamp(2.75rem,7.5vh,4.25rem)] min-[780px]:mt-[calc(var(--m)/2)] min-[780px]:grid-cols-(--columnas) min-[780px]:before:absolute min-[780px]:before:inset-x-0 min-[780px]:before:top-0 min-[780px]:before:h-0.5 min-[780px]:before:origin-left min-[780px]:before:animate-draw min-[780px]:before:bg-white/35 motion-reduce:before:animate-none"]} style={`--columnas:repeat(${hitos.length},minmax(0,1fr))`}>
   {hitos.map(({ anio, texto, icono: Icono, foto, alt }, i) => (
-    <li class="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 min-[900px]:block min-[900px]:pt-[calc(var(--m)/2+0.75rem)]">
-      <span class:list={["grid size-(--m) animate-pop place-items-center overflow-hidden rounded-full bg-field text-amber ring-2 ring-amber min-[900px]:absolute min-[900px]:top-[calc(var(--m)/-2)] min-[900px]:left-0", motion]} style={`animation-delay:${300 + i * 120}ms`}>
+    <li class="relative grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3 min-[780px]:block min-[780px]:pt-[calc(var(--m)/2+0.75rem)]">
+      <span class:list={["grid size-(--m) animate-pop place-items-center overflow-hidden rounded-full bg-field text-amber ring-2 ring-amber min-[780px]:absolute min-[780px]:top-[calc(var(--m)/-2)] min-[780px]:left-0", motion]} style={`animation-delay:${300 + i * 120}ms`}>
         {foto ? <img src={foto} alt={alt} width="320" height="320" class:list={["size-full object-cover", !foto.endsWith(".svg") && "grayscale"]} /> : <Icono class="size-[45%]" aria-hidden="true" />}
       </span>
       <div class:list={["animate-rise", motion]} style={`animation-delay:${380 + i * 120}ms`}>

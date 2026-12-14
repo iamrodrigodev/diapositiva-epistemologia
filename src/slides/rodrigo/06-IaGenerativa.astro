@@ -1,26 +1,26 @@
 ---
-import { EyeOff, Sparkles } from "@lucide/astro";
+import { MessagesSquare, Sparkles } from "@lucide/astro";
 import Slide from "../../components/Slide.astro";
 import Fila from "../../components/Fila.astro";
 import { col, ico } from "../../ui";
 ---
 
-<Slide bloque="Origen científico" icono={Sparkles} seccion="2.5 La IA generativa" titulo="En 2022 cambió el acceso, no la disciplina" fuente="Monografía, apartado 2.5">
+<Slide bloque="Origen científico" icono={Sparkles} seccion="2.5 La IA generativa" titulo="¿Cómo usa el modelo el contexto de una palabra?" fuente="Monografía, apartados 2.3 a 2.5">
   <div class="grid items-center gap-x-12 gap-y-4 min-[900px]:grid-cols-[minmax(0,0.8fr)_1fr]">
     <img src="/img/generativa.webp" width="960" height="720" alt="Una persona conversa con un asistente de IA en una pantalla" class="max-h-[min(22rem,46vh)] w-full animate-rise rounded-2xl object-contain ring-1 ring-white/25 [animation-delay:300ms] max-[900px]:hidden motion-reduce:animate-none" />
     <div class="flex flex-col gap-6">
     <div>
-      <h3 class={col}><Sparkles class={ico} />Qué cambió</h3>
+      <h3 class={col}><Sparkles class={ico} />El mecanismo de atención</h3>
       <dl class="mt-2">
-        <Fila etiqueta="2017" ancho="4.5rem">El Transformer usa la atención para relacionar cada palabra con las demás y representar su contexto.</Fila>
-        <Fila etiqueta="2022" ancho="4.5rem">ChatGPT responde en diálogo: se puede pedir otra explicación o un ejemplo distinto.</Fila>
+        <Fila etiqueta="2017" ancho="4.5rem">El Transformer pondera la relación de cada palabra con las demás para representar su contexto.</Fila>
+        <Fila etiqueta="Ejemplo" ancho="4.5rem">«Queda poco» puede referirse a las <strong class="text-amber">existencias</strong> o al <strong class="text-sky">tiempo</strong> para pedir. ¿Qué dato falta?</Fila>
       </dl>
     </div>
     <div>
-      <h3 class={col}><EyeOff class={ico} />Qué no dice</h3>
+      <h3 class={col}><MessagesSquare class={ico} />El acceso al público</h3>
       <dl class="mt-2">
-        <Fila etiqueta="Anuncios" ancho="6rem">Prueban qué ofrecía cada empresa y cuándo, no si sirve para enseñar, verificar o decidir.</Fila>
-        <Fila etiqueta="Acceso" ancho="6rem">Importan el idioma, el precio, la conectividad y el equipo propio. En el Perú reproduce el acceso desigual a internet.</Fila>
+        <Fila etiqueta="2022" ancho="4.5rem">ChatGPT popularizó el diálogo con la IA. Ahora podemos pedir ejemplos y aclaraciones.</Fila>
+        <Fila etiqueta="Acceso" ancho="4.5rem">En el Perú, la conexión, el equipo, el idioma y el precio condicionan el acceso.</Fila>
       </dl>
     </div>
     </div>

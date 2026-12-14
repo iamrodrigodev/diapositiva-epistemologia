@@ -25,9 +25,9 @@
 | 5 | Ciencias y cambio de enfoque | 2.3 y 2.4 | Ciencias que le dieron origen. De reglas escritas a aprendizaje automático |
 | 6 | IA generativa | 2.5 | Transformer (2017) y el acceso masivo de 2022. Cambió el acceso, no la disciplina |
 
-**Para explicar:** Usa el ejemplo de la tienda para distinguir una regla programada de una predicción aprendida de los datos. Al llegar al Transformer, explica en una frase cómo el contexto de una palabra depende de las demás.
+**Para explicar:** Para el hito de 1943, explica que la neurona suma señales y se activa cuando la suma supera un umbral. Usa el ejemplo de la tienda para distinguir una regla programada de una predicción aprendida de los datos. Al llegar al Transformer, pregunta qué significa «queda poco». ¿Quedan pocas unidades o queda poco tiempo para pedir? Explica cómo la atención permite relacionar las palabras con su contexto.
 
-**Pase:** «Ya vimos cómo aprende patrones. Adriana va a mostrar qué nos permite hacer esa capacidad en una organización y en el aula».
+**Pase:** «¿Qué pasa cuando dos personas usan las mismas palabras para pedir cosas distintas? Adriana tiene un ejemplo con dos clientes».
 
 ### Tramo 2 · Adriana: cómo ayuda a decidir y a aprender
 
@@ -51,7 +51,7 @@
 | 13 | Cinco cambios culturales | 5.5 | El esfuerzo intelectual pasa de producir a verificar |
 | 14 | Marcos peruano y europeo | 6.1 y 6.2 | Ley N.º 31814 y D.S. N.º 115-2025-PCM, frente al Reglamento (UE) 2024/1689 |
 | 15 | Cinco propuestas | 6.3 | Las cinco propuestas de regulación, resumidas |
-| 16 | Conclusiones y cierre | Conclusiones, Referencias | Respuesta a la pregunta central. Las seis referencias en pie de página |
+| 16 | Conclusiones y cierre | Conclusiones, Referencias | Respuesta a la pregunta central. Seis referencias abreviadas y remisión a la página 22 del PDF |
 
 **Para explicar:** Parte del caso de una persona descartada en una selección de personal. Usa ese ejemplo para mostrar cómo funcionaría la primera propuesta: pedirle a alguien con capacidad de cambiar la decisión que revise el caso.
 

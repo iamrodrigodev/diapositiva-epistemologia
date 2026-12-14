@@ -4,11 +4,11 @@ export const bloques = [
   { nombre: "Portada", n: 1 },
   { nombre: "Índice", n: 1 },
   { nombre: "Introducción", n: 1, cap: "1" },
-  { nombre: "Origen científico", n: 3, cap: "2", titulo: "Origen científico y evolución de la IA" },
-  { nombre: "Problema y necesidad", n: 1, cap: "3", titulo: "Problema que soluciona y necesidad que satisface" },
-  { nombre: "La IA como tecnología", n: 2, cap: "4" },
-  { nombre: "Transformación del conocimiento", n: 4, cap: "5", titulo: "Transformación de la realidad y cambios culturales" },
-  { nombre: "Regulación en el Perú", n: 2, cap: "6", titulo: "Regulación para un uso responsable en el Perú" },
+  { nombre: "Origen científico", n: 3, cap: "2", titulo: "Explicar el origen y la evolución de la IA" },
+  { nombre: "Problema y necesidad", n: 1, cap: "3", titulo: "Identificar qué problemas resuelve y qué necesidades atiende" },
+  { nombre: "La IA como tecnología", n: 2, cap: "4", titulo: "Examinar la IA como tecnología y su papel en la ciencia" },
+  { nombre: "Transformación del conocimiento", n: 4, cap: "5", titulo: "Analizar cómo cambia el aprendizaje, el trabajo y la comunicación" },
+  { nombre: "Regulación en el Perú", n: 2, cap: "6", titulo: "Proponer medidas para el uso responsable de la IA en el Perú" },
   { nombre: "Conclusiones", n: 1, cap: "" },
 ];
 export const total = bloques.reduce((a, b) => a + b.n, 0);
